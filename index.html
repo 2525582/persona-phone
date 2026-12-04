@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PERSONA//PHONE OS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--accent:#00e5ff}
+body{background:#07080c radial-gradient(1000px 600px at 50% -10%,#1b2436,transparent);color:#eef2f7;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:14px 8px 30px}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+.topbar{width:min(430px,100%);display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.topbar h1{font-size:19px;letter-spacing:.18em;text-align:center;font-weight:800}
+.topbar h1 span{color:var(--accent)}
+.topbar p{text-align:center;font-size:11px;color:#9fb0c3;letter-spacing:.08em}
+.charswitch{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.charswitch button{flex:1;min-width:86px;border:1px solid #2b3648;background:#101623;color:#dbe6f2;border-radius:10px;padding:8px 4px;font-size:12px;font-weight:700}
+.charswitch button.on{border-color:var(--accent);color:#fff;box-shadow:0 0 0 1px var(--accent),0 0 14px -4px var(--accent)}
+.charswitch button small{display:block;font-weight:400;font-size:10px;color:#8fa2b8;margin-top:2px}
+/* ===== phone frame / cases ===== */
+.phone{position:relative;width:min(400px,100%);aspect-ratio:400/820;max-height:calc(100dvh - 150px);border-radius:52px;padding:11px;transition:.3s;flex:none}
+@media(max-width:480px){.phone{max-height:none;height:calc(100dvh - 140px);aspect-ratio:auto}}
+.case-clear{background:linear-gradient(145deg,#cfd8e3,#8fa0b5);box-shadow:0 30px 60px -20px #000}
+.case-clear .sticker{position:absolute;font-size:11px;font-weight:800;background:#fff;color:#111;border-radius:6px;padding:3px 7px;transform:rotate(-8deg);z-index:3;letter-spacing:.05em}
+.case-neon{background:#05060a;border:2px solid var(--accent);box-shadow:0 0 22px -2px var(--accent),0 0 60px -18px var(--accent),inset 0 0 12px -6px var(--accent)}
+.case-leather{background:linear-gradient(145deg,#5a3d2b,#3a2718);box-shadow:0 30px 60px -20px #000,inset 0 0 0 2px #7a5a3e,inset 0 0 24px #0007}
+.case-pastel{background:linear-gradient(145deg,#ffd9e8,#cde7ff);box-shadow:0 30px 60px -22px #7a5a72}
+.case-metal{background:linear-gradient(145deg,#f2f4f7,#9aa5b1 40%,#e8ecf0 60%,#7e8a97);box-shadow:0 30px 60px -20px #000}
+.case-deco{background:linear-gradient(145deg,#2b2140,#171126);box-shadow:0 30px 60px -20px #000,inset 0 0 0 2px #6b5a9e}
+.charm{position:absolute;right:-14px;top:120px;z-index:4;display:none;flex-direction:column;align-items:center;gap:3px}
+.case-deco .charm{display:flex}
+.charm i{width:4px;height:44px;background:linear-gradient(#cbb8ff,#8f7bd8);display:block;border-radius:2px}
+.charm b{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c9a6ff 55%,#7a4fd0);box-shadow:0 4px 10px #0008}
+.charm s{width:18px;height:18px;background:#ffd76a;clip-path:polygon(50% 0,63% 37%,100% 37%,70% 59%,82% 100%,50% 76%,18% 100%,30% 59%,0 37%,37% 37%);display:block}
+.screen-wrap{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#000}
+.wall{position:absolute;inset:0;background-size:cover;background-position:center}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+/* ===== OS themes ===== */
+.phone[data-os="cyber"]{--bg:#050a12;--panel:#0b1622;--panel2:#0f2033;--txt:#dff6ff;--sub:#7fa6bd;--line:#1d3a4d;--card:#0d1a29}
+.phone[data-os="ios"]{--bg:#f2f2f7;--panel:#ffffff;--panel2:#e9e9ee;--txt:#111318;--sub:#6b7078;--line:#dcdce2;--card:#ffffff}
+.phone[data-os="y2k"]{--bg:#c0c0d8;--panel:#e6e6f2;--panel2:#cacaea;--txt:#221144;--sub:#5a4a8a;--line:#9a8ac8;--card:#f4f0ff}
+.phone[data-os="pastel"]{--bg:#fff5f9;--panel:#ffffff;--panel2:#ffeef5;--txt:#4a3040;--sub:#a07a8e;--line:#f3d3e0;--card:#ffffff}
+.phone[data-os="mono"]{--bg:#0a0a0a;--panel:#141414;--panel2:#1e1e1e;--txt:#f2f2f2;--sub:#9a9a9a;--line:#2c2c2c;--card:#161616}
+.screen{background:var(--bg);color:var(--txt)}
+/* status bar */
+.statusbar{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:12px 20px 4px;font-size:12.5px;font-weight:700}
+.statusbar .sb-r{display:flex;gap:6px;align-items:center;font-size:11px}
+.batt{width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;position:relative}
+.batt i{position:absolute;inset:1.5px;right:30%;background:currentColor;border-radius:2px;display:block}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);background:#000;color:#fff;border-radius:20px;min-width:104px;max-width:230px;padding:6px 12px;font-size:10.5px;display:flex;gap:7px;align-items:center;z-index:31;cursor:pointer;border:1px solid #ffffff22;white-space:nowrap;overflow:hidden}
+.island .dot{width:8px;height:8px;border-radius:50%;background:#38e07a;flex:none;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+.island b{overflow:hidden;text-overflow:ellipsis}
+.eq{display:none;gap:2px;align-items:flex-end;height:11px}
+.eq i{width:3px;background:var(--accent);animation:eq .7s infinite alternate}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+.playing .eq{display:flex}
+@keyframes eq{from{height:3px}to{height:11px}}
+.homebar{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:currentColor;opacity:.55;z-index:32;pointer-events:none}
+/* lock */
+#lockScreen{z-index:20;color:#fff;text-align:center}
+#lockScreen .wall{filter:brightness(.82)}
+.lock-inner{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;padding:64px 18px 26px}
+.lock-date{font-size:14px;font-weight:600;text-shadow:0 2px 10px #0009}
+.lock-clock{font-size:74px;font-weight:800;line-height:1.05;letter-spacing:.02em;text-shadow:0 4px 24px #000a;font-variant-numeric:tabular-nums}
+.lock-name{margin-top:6px;font-size:13px;letter-spacing:.28em;text-shadow:0 2px 8px #0009}
+.lock-notifs{margin-top:auto;width:100%;display:flex;flex-direction:column;gap:8px}
+.notif{background:#101418b8;backdrop-filter:blur(10px);border-radius:16px;padding:10px 13px;text-align:left;font-size:12px;border:1px solid #ffffff26}
+.notif b{display:block;font-size:12.5px;margin-bottom:2px}
+.notif span{color:#cfd8e3}
+.unlock-hint{margin-top:16px;font-size:12px;letter-spacing:.14em;animation:updown 1.8s infinite}
+@keyframes updown{50%{transform:translateY(-5px)}}
+/* home */
+#homeScreen .wall{opacity:.5}
+.home-inner{position:relative;flex:1;display:flex;flex-direction:column;padding:52px 16px 30px;overflow-y:auto}
+.home-owner{display:flex;gap:11px;align-items:center;background:#0a0f16b0;border:1px solid #ffffff22;border-radius:18px;padding:11px 13px;color:#fff;backdrop-filter:blur(8px)}
+.avatar{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;background:var(--accent);background-size:cover;background-position:center;border:2px solid #ffffff55}
+.home-owner b{font-size:15px;display:block}
+.home-owner span{font-size:11px;color:#c6d4e2}
+.widget-clock{margin:16px 2px 4px;color:#fff;text-shadow:0 3px 14px #000c}
+.widget-clock .t{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums}
+.widget-clock .d{font-size:12px;letter-spacing:.2em}
+.appgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 8px;margin-top:16px}
+.appicon{display:flex;flex-direction:column;align-items:center;gap:5px;background:none;border:none;color:#fff;font-size:10.5px;font-weight:600;text-shadow:0 1px 6px #000a}
+.appicon .ic{width:57px;height:57px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.03em;position:relative;background-size:cover;background-position:center;transition:.15s}
+.appicon:active .ic{transform:scale(.9)}
+.badge{position:absolute;top:-5px;right:-5px;background:#ff3b30;color:#fff;font-size:10px;min-width:19px;height:19px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid #fff2}
+.phone[data-icons="neon"] .ic{border-radius:16px;background:#060b12;color:var(--accent);border:1.5px solid var(--accent);box-shadow:0 0 12px -3px var(--accent),inset 0 0 10px -6px var(--accent)}
+.phone[data-icons="flat"] .ic{border-radius:15px;color:#fff}
+.phone[data-icons="glass"] .ic{border-radius:17px;background:#ffffff30;color:#fff;border:1px solid #ffffff70;backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 #ffffff90}
+.phone[data-icons="pixel"] .ic{border-radius:3px;color:#fff;image-rendering:pixelated;box-shadow:0 4px 0 #00000055;font-family:monospace}
+.dock{margin-top:auto;display:flex;justify-content:space-around;background:#0a0f16a8;border:1px solid #ffffff22;border-radius:24px;padding:10px 6px;backdrop-filter:blur(8px)}
+/* generic app */
+.apphead{display:flex;align-items:center;gap:9px;padding:50px 14px 10px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+.apphead .back{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:6px 11px;font-size:12px;font-weight:700}
+.apphead h2{font-size:16.5px;letter-spacing:.05em}
+.apphead .sp{margin-left:auto}
+.appbody{flex:1;overflow-y:auto;padding:13px 13px 30px;background:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.card b.t{font-size:14px}
+.small{font-size:11.5px;color:var(--sub);line-height:1.55}
+.btn{background:var(--accent);color:#04121a;border:none;border-radius:10px;padding:8px 14px;font-weight:800;font-size:12.5px}
+.btn.ghost{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:11.5px}
+input[type=text],input[type=password],textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font-size:13.5px}
+label.fl{display:block;font-size:11.5px;font-weight:700;color:var(--sub);margin:11px 0 5px}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.chip.on{background:var(--accent);color:#04121a;border-color:var(--accent)}
+/* messages */
+.thread{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px;color:var(--txt)}
+.thread .avatar{width:44px;height:44px;font-size:16px}
+.thread b{font-size:14px}
+.thread .pv{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.chatlog{display:flex;flex-direction:column;gap:9px;padding-bottom:8px}
+.msg{max-width:78%;padding:9px 12px;border-radius:16px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.msg.them{background:var(--panel2);align-self:flex-start;border-bottom-left-radius:5px}
+.msg.me{background:#2fbf71;color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.msg .who{font-size:10px;color:var(--sub);margin-bottom:3px}
+.typing{align-self:flex-start;background:var(--panel2);border-radius:16px;padding:10px 14px;font-size:12px;color:var(--sub)}
+.chatbar{flex:none;display:flex;gap:7px;padding:9px 10px 22px;background:var(--panel);border-top:1px solid var(--line)}
+.chatbar input{flex:1}
+.choices{display:flex;gap:6px;flex-wrap:wrap;padding:0 10px 8px;background:var(--panel)}
+/* gallery */
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.gitem{aspect-ratio:1;border-radius:9px;background-size:cover;background-position:center;border:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden}
+.gitem span{position:absolute;left:0;right:0;bottom:0;font-size:9.5px;color:#fff;background:#0009;padding:3px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer{position:absolute;inset:0;background:#000e;z-index:40;display:none;flex-direction:column}
+.viewer.on{display:flex}
+.viewer .vimg{flex:1;background-size:contain;background-repeat:no-repeat;background-position:center;margin:56px 8px 6px}
+.viewer .vcap{color:#fff;padding:10px 16px 28px;font-size:13px;line-height:1.6}
+.viewer .vclose{position:absolute;top:52px;right:14px;background:#ffffff26;color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:16px}
+/* music */
+.track{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:8px;color:var(--txt)}
+.track .no{width:34px;height:34px;border-radius:9px;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);flex:none}
+.track.on{border-color:var(--accent)}
+.nowplay{text-align:center;padding:16px 8px}
+.nowplay .disc{width:130px;height:130px;margin:0 auto 13px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),#111 30%,var(--accent) 55%,#111 80%,var(--accent));display:flex;align-items:center;justify-content:center}
+.nowplay .disc i{width:44px;height:44px;border-radius:50%;background:var(--bg);display:block;border:2px solid #ffffff33}
+.playing-disc{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* sns */
+.snstabs{display:flex;gap:6px;padding:9px 12px 0;background:var(--panel)}
+.snstabs button{flex:1;border:none;border-radius:10px 10px 0 0;padding:9px;font-weight:800;font-size:13px;background:var(--panel2);color:var(--sub)}
+.snstabs button.on{background:var(--bg);color:var(--txt)}
+.post .phead{display:flex;gap:9px;align-items:center;margin-bottom:7px}
+.post .phead .avatar{width:38px;height:38px;font-size:14px}
+.post p{font-size:13.5px;line-height:1.65;white-space:pre-wrap}
+.post .acts{display:flex;gap:16px;margin-top:9px;font-size:12px;color:var(--sub)}
+.post .acts button{background:none;border:none;color:inherit;font-size:12.5px;font-weight:700}
+.post .acts button.liked{color:#ff4d7e}
+.replybox{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;display:none;flex-direction:column;gap:6px}
+.replybox.on{display:flex}
+.reply{font-size:12.5px;background:var(--panel2);border-radius:9px;padding:7px 9px;line-height:1.5}
+.shorts{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.short{height:100%;scroll-snap-align:start;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.short .art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.short .face{font-size:120px;font-weight:800;color:#fff;text-shadow:0 0 34px var(--accent);animation:zoomPulse 3.2s ease-in-out infinite}
+@keyframes zoomPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.short .glitch{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,#ffffff10 5px 6px);mix-blend-mode:overlay;animation:gl .9s steps(2) infinite}
+@keyframes gl{50%{transform:translateX(2px)}}
+.short .cap{position:relative;padding:16px 16px 42px;color:#fff;width:100%;background:linear-gradient(transparent,#000c)}
+.short .cap b{font-size:15px}
+.short .cap p{font-size:13px;line-height:1.6;margin-top:4px}
+.short .cap .cm{font-size:11.5px;color:#cfe0ee;margin-top:8px;line-height:1.6}
+/* settings swatches */
+.swrow{display:flex;gap:8px;flex-wrap:wrap}
+.sw{width:40px;height:40px;border-radius:11px;border:2px solid transparent;cursor:pointer}
+.sw.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#000d;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;z-index:60;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.foot{text-align:center;font-size:10.5px;color:#5f7186;margin-top:12px;letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>PERSONA<span>//</span>PHONE OS</h1>
+  <p>キャラクターのスマホを、実際に操作して覗き見できる体験型アプリ</p>
+  <div class="charswitch" id="charSwitch"></div>
+</div>
+
+<div class="phone case-neon" id="phone" data-os="cyber" data-icons="neon">
+  <span class="sticker" style="left:-4px;top:90px">MY PHONE</span>
+  <span class="sticker" style="right:-2px;bottom:120px;transform:rotate(7deg);background:#ffe14d">NO PEEK…?</span>
+  <div class="charm"><i></i><b></b><s></s></div>
+  <div class="screen-wrap" id="screenWrap">
+    <div class="island" id="island" title="タップでミュージックへ">
+      <span class="dot"></span><span class="eq"><i></i><i></i><i></i></span><b id="islandText">PERSONA//PHONE</b>
+    </div>
+
+    <!-- LOCK -->
+    <section class="screen on" id="lockScreen">
+      <div class="wall" id="lockWall"></div>
+      <div class="statusbar" style="color:#fff"><span class="sb-time">--:--</span><span class="sb-r"><span>5G</span><span class="batt"><i></i></span></span></div>
+      <div class="lock-inner">
+        <div class="lock-date" id="lockDate"></div>
+        <div class="lock-clock sb-time2" id="lockClock">--:--</div>
+        <div class="lock-name" id="lockName"></div>
+        <div class="lock-notifs" id="lockNotifs"></div>
+        <div class="unlock-hint">タップ / 上スワイプでロック解除</div>
+      </div>
+      <div class="homebar" style="color:#fff"></div>
+    </section>
+
+    <!-- HOME -->
+    <section class="screen" id="homeScreen">
+      <div class="wall" id="homeWall"></div>
+      <div class="statusbar" style="color:#fff"><span class="sb-time">--:--</span><span class="sb-r"><span>5G</span><span class="batt"><i></i></span></span></div>
+      <div class="home-inner">
+        <div class="home-owner"><div class="avatar" id="homeAvatar"></div><div><b id="homeName"></b><span id="homeSub"></span></div></div>
+        <div class="widget-clock"><div class="t" id="homeClock">--:--</div><div class="d" id="homeDate"></div></div>
+        <div class="appgrid" id="appGrid"></div>
+        <div class="dock" id="dock"></div>
+      </div>
+      <div class="homebar" style="color:#fff"></div>
+    </section>
+
+    <!-- APP -->
+    <section class="screen" id="appScreen">
+      <div class="statusbar" style="background:var(--panel);color:var(--txt)"><span class="sb-time">--:--</span><span class="sb-r"><span>5G</span><span class="batt"><i></i></span></span></div>
+      <div id="appMount" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+      <div class="homebar"></div>
+    </section>
+
+    <div class="viewer" id="viewer"><button class="vclose" id="viewerClose">×</button><div class="vimg" id="viewerImg"></div><div class="vcap" id="viewerCap"></div></div>
+    <div class="toast" id="toast"></div>
+  </div>
+</div>
+<p class="foot">PERSONA//PHONE OS — built by panda / data is saved in your browser</p>
+<script>
+"use strict";
+/* ============ helpers for generated art (SVG data URIs, no external files) ============ */
+function svgArt(c1,c2,label,sub){
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='"+c1+"'/><stop offset='1' stop-color='"+c2+"'/></linearGradient></defs><rect width='600' height='600' fill='url(#g)'/><circle cx='470' cy='120' r='90' fill='#ffffff' opacity='0.16'/><circle cx='110' cy='470' r='130' fill='#000000' opacity='0.14'/><text x='300' y='300' font-size='120' font-weight='800' fill='#ffffff' text-anchor='middle' font-family='sans-serif'>"+label+"</text><text x='300' y='360' font-size='30' fill='#ffffff' opacity='0.85' text-anchor='middle' font-family='sans-serif'>"+sub+"</text></svg>";
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function gradWall(c1,c2){return "linear-gradient(160deg,"+c1+","+c2+")";}
+
+/* ============ default data: 3 original characters ============ */
+function defaultData(){
+return {currentId:"leo",chars:[
+{
+ id:"leo",name:"葛城 レオ",sub:"天才気取りのハッカー / 17歳",initial:"レ",color:"#00e5ff",
+ personality:"皮肉屋で自信家。でも困ってる人は放っておけない。深夜に活動する夜型。",
+ trait:"cool",caseStyle:"neon",osTheme:"cyber",iconStyle:"neon",
+ wall:gradWall("#062a3f","#0b0f2a"),wallName:"深海サーバー室",
+ bio:"裏の情報屋『K-LEO』。学校では寝てるかスマホ。口癖は『面白くなってきた』。",
+ replies:{greet:["なんだ、俺のスマホ覗いてたのか？…まあいい、好きにしろ。","よお。暇なら付き合え、退屈してたんだ。"],happy:["はっ、悪くない気分だ。お前のおかげかもな。","ふん…悪くない。たまには悪くない。"],sad:["…無理すんな。俺が隣にいてやるから。","辛い時は寝ろ。起きたら一緒に考える。"],love:["…っ、そういうのは直接言え。耳、熱いんだよ。","俺もだ。…これ以上は言わせるな。"],night:["まだ起きてるのか。俺もだ、コードが終わらなくてな。","夜は静かでいい。お前と話すにはちょうどいい。"],def:["面白くなってきた。もっと話せ。","へえ、お前ってそういうこと考えるんだな。","記録した。…冗談だ、半分な。"]},
+ threads:[
+  {id:"t-yura",who:"白瀬 ゆら",initial:"ゆ",color:"#ff7eb6",msgs:[["them","レオくん！明日の文化祭、音響手伝ってくれるって本当！？"],["me","本当だ。ただし報酬はプリン3個な"],["them","まかせて！あと新曲のデモ送るね、感想ちょうだい"],["me","送れ。辛口で返すから覚悟しろ"]]},
+  {id:"t-shin",who:"黒羽 シン",initial:"シ",color:"#9aa3b2",msgs:[["them","例の原稿、読んだ。ラスト一行だけ直せ"],["me","お前が言うなら直す。…で、どこがダメだ"],["them","説明しすぎ。沈黙の方が怖い"],["me","相変わらず容赦ないな。助かる"]]},
+  {id:"t-user",who:"あなた（スマホの持ち主の…？）",initial:"あ",color:"#2fbf71",msgs:[["them","……あれ、このスマホ、なんであなたが持ってるの？"],["them","まあいいや。暇つぶしに付き合って。レオは面白い男だよ"]]}
+ ],
+ notes:[
+  {title:"買い物リスト",body:"・エナジードリンク（青いやつ）\n・新しいキーボードのキーキャップ\n・ゆらへの貸しプリンの回収（3個）"},
+  {title:"好きなものリスト",body:"深夜の静けさ / 雨の音 / 解けた時の快感のある謎 / 実は甘いもの全般（秘密）"},
+  {title:"作業メモ 11/30",body:"文化祭の音響データ、バックアップ2重化済み。本番で落としたらゆらが泣く。絶対落とすな俺。"},
+  {title:"極秘メモ",locked:true,hint:"ヒント：俺が一番最初にハッキング（？）した相手の名前。答えは『ゆら』",pass:"ゆら",body:"本当は音響の手伝い、最初からやるつもりだった。プリンは建前。あいつがステージで笑うと、なんか報われるんだよな。…誰にも言うなよ。"}
+ ],
+ gallery:[
+  {src:svgArt("#062a3f","#00e5ff","K","SERVER"),title:"作業部屋の相棒",date:"2026-11-28",cap:"3年戦ったサーバー。もう家族。"},
+  {src:svgArt("#1a0533","#7b2ff7","LIVE","CYBER"),title:"去年のライブハウス",date:"2026-10-19",cap:"音響やった日。耳が死んだ。楽しかった。"},
+  {src:svgArt("#3f2a06","#ffb300","P","PUDDING"),title:"証拠写真",date:"2026-12-01",cap:"ゆらのプリン借り、証拠は押さえた。"},
+  {src:svgArt("#02131f","#38e07a","OK","COMPILE"),title:"徹夜明けの画面",date:"2026-11-15",cap:"エラー0。朝日より美しい。"}
+ ],
+ browserHist:["文化祭 音響 トラブル 対処法","キーボード 静音 おすすめ","プリン 通販 まとめ買い","褒められた時 返し方 素直","徹夜 眠気 覚まし方"],
+ bookmarks:[{t:"深夜ラジオ アーカイブ",u:"radio.example/night"},{t:"コード置き場（非公開）",u:"git.example/leo-private"},{t:"文化祭 公式ページ",u:"school.example/fes"}],
+ news:[{t:"市立図書館、深夜の『謎のアクセス』を発表",b:"先月から深夜帯に図書館の蔵書検索システムへ、丁寧で礼儀正しい検索が繰り返されているという。職員は『誰かが本気で本を探しているだけでは』と笑う。"},{t:"文化祭まであと3日、各クラス準備に熱",b:"今年の目玉は音楽部のステージと、なぜか年々本格化する音響設備。関係者は『機材だけプロ級』と自嘲する。"}],
+ playlist:[{title:"Midnight Compile",genre:"Lo-Fi",bpm:72,notes:[261.6,329.6,392,493.9]},{title:"Neon Rain Drive",genre:"Cyber",bpm:104,notes:[220,261.6,329.6,440]},{title:"Blue Screen Heart",genre:"Lo-Fi",bpm:66,notes:[196,246.9,293.7,392]}],
+ posts:[
+  {id:"leo-p1",who:"葛城 レオ",handle:"@k_leo_night",initial:"レ",color:"#00e5ff",text:"文化祭の音響、本番データ完成。あとは寝て待つだけ。…寝れるわけないだろ、楽しみで。",likes:42,liked:false,replies:[{who:"白瀬 ゆら",text:"レオくん寝て！本番寝坊したら許さないからね！？"}]},
+  {id:"leo-p2",who:"葛城 レオ",handle:"@k_leo_night",initial:"レ",color:"#00e5ff",text:"裏垢で言うけど、甘いものに弱いのは仕様です。バグじゃありません。",likes:128,liked:false,replies:[{who:"黒羽 シン",text:"知ってた。プリンの件で全員知ってる"}]}
+ ],
+ shorts:[{face:"レ",title:"深夜のコーディングASMR風",cap:"エラーが出る音だけが友達だった頃の話",comments:"ゆら：寝なさい / シン：音が良い",bg:gradWall("#02131f","#0b3a4d")},{face:"レ",title:"文化祭まであと3日",cap:"音響チェック中の一コマ（自撮りは慣れない）",comments:"ゆら：レア！保存した！",bg:gradWall("#1a0533","#3a1060")}]
+},
+{
+ id:"yura",name:"白瀬 ゆら",sub:"学園アイドル部の太陽 / 16歳",initial:"ゆ",color:"#ff7eb6",
+ personality:"明るくて全力、ちょっと天然。褒められると全力で喜ぶ。落ち込むとプリンで復活する。",
+ trait:"genki",caseStyle:"pastel",osTheme:"pastel",iconStyle:"flat",
+ wall:gradWall("#ff9ec6","#a8d8ff"),wallName:"ステージの空",
+ bio:"音楽部ボーカル。歌うこととプリンが生きがい。口癖は『えいえいおー！』。",
+ replies:{greet:["わー！ゆらのスマホ見てるの？いらっしゃい！","やっほー！今日もえいえいおー！だよ！"],happy:["えへへ、ゆらも今すっごく嬉しい！一緒だね！","やったやった！プリンでお祝いしよ！"],sad:["だいじょうぶ…？ゆらが歌うから、元気チャージしてね。","泣いていいんだよ。そばにいるから。"],love:["えっ、ええっ！？ゆ、ゆらも…その、だいすき…！","照れる…でも嬉しい。ありがとう、大切にするね。"],night:["まだ起きてるの？ゆらも練習してた！でもそろそろ寝よ？","おやすみ前に一曲だけ…って、もう寝なきゃ！"],def:["へえー！それ面白い！もっと聞かせて！","ゆらメモした！今度試してみるね！","うんうん、それでそれで？"]},
+ threads:[
+  {id:"t-leo",who:"葛城 レオ",initial:"レ",color:"#00e5ff",msgs:[["them","デモ聞いた。サビ前、半音上げろ。化ける"],["me","ほんと！？やってみる！レオくん天才！"],["them","…プリン、楽しみにしてる"],["me","3個じゃ足りないかも、4個にするね！"]]},
+  {id:"t-shin",who:"黒羽 シン",initial:"シ",color:"#9aa3b2",msgs:[["them","新曲の歌詞、見せて。添削する"],["me","わーい！シンくんの言葉、信頼してる！"],["them","…信頼は重いな。でも、悪くない曲だ"]]},
+  {id:"t-user",who:"あなた（スマホの持ち主の…？）",initial:"あ",color:"#2fbf71",msgs:[["them","ゆらのスマホへようこそ！好きなだけ見ていいよ"],["them","秘密の日記は…パスワード当ててみてね？当てたらすごい！"]]}
+ ],
+ notes:[
+  {title:"今日の練習メモ",body:"サビ前は半音上げる（レオくん案）。声が裏返らないように腹筋！"},
+  {title:"好きなものリスト",body:"プリン（固め派）/ 歌うこと / みんなの笑顔 / 新しいリボン / レオくんの辛口感想（実は嬉しい）"},
+  {title:"文化祭チェック",body:"衣装OK、喉の調子OK、あとは本番で思いっきり楽しむだけ！"},
+  {title:"極秘日記",locked:true,hint:"ヒント：ゆらが一番大好きなおやつの名前。答えは『プリン』",pass:"プリン",body:"実は本番前、いつもすごく緊張してる。手が震える。でもステージからみんなが見えると、全部吹っ飛ぶんだ。…あと、音響ブースのレオくんが見えると安心する。内緒ね。"}
+ ],
+ gallery:[
+  {src:svgArt("#ff9ec6","#ffd76a","LIVE","STAGE"),title:"初めてのステージ",date:"2026-04-12",cap:"緊張で死にそうだった日。今のゆらの原点。"},
+  {src:svgArt("#a8d8ff","#ffffff","SKY","MEMORY"),title:"屋上の空",date:"2026-09-03",cap:"練習後に見た空。歌いたくなる色。"},
+  {src:svgArt("#ffb300","#ff7eb6","P","PUDDING"),title:"固めプリン",date:"2026-11-30",cap:"優勝。固めプリンしか勝たん。"},
+  {src:svgArt("#7b2ff7","#ff7eb6","NEW","SONG"),title:"新曲ジャケット案",date:"2026-12-02",cap:"自分で描いたやつ。どうかな？"}
+ ],
+ browserHist:["ボイトレ 自宅 簡単","固めプリン レシピ 人気","緊張 手の震え 止め方","ステージ衣装 リボン 結び方","辛口 感想 嬉しい なぜ"],
+ bookmarks:[{t:"歌詞メモ共有ノート",u:"note.example/yura-songs"},{t:"文化祭 公式ページ",u:"school.example/fes"},{t:"プリン専門店マップ",u:"map.example/pudding"}],
+ news:[{t:"音楽部、文化祭ステージの追加公演が決定",b:"昨年の好評を受け、音楽部のステージは2回公演に。出演する白瀬ゆらは『全力で歌います！』と意気込む。"},{t:"駅前に固めプリン専門店がオープン",b:"行列ができる人気ぶり。常連客は『固さが正義』と語る。"}],
+ playlist:[{title:"えいえいおー！",genre:"Lo-Fi Pop",bpm:96,notes:[329.6,392,493.9,587.3]},{title:"プリン・ドリーム",genre:"Lo-Fi",bpm:80,notes:[293.7,369.9,440,554.4]},{title:"本番前夜",genre:"Cyber Pop",bpm:112,notes:[261.6,329.6,440,523.3]}],
+ posts:[
+  {id:"yura-p1",who:"白瀬 ゆら",handle:"@yura_sing",initial:"ゆ",color:"#ff7eb6",text:"新曲デモ、レオくんに『化ける』って言われた！！化けます！！見ててね！！",likes:231,liked:false,replies:[{who:"葛城 レオ",text:"化けるのは曲だ。お前は寝ろ"}]},
+  {id:"yura-p2",who:"白瀬 ゆら",handle:"@yura_sing",initial:"ゆ",color:"#ff7eb6",text:"裏垢の本音：本番前は毎回緊張で手が震えます。でも歌い出すと全部大丈夫になるから不思議。",likes:312,liked:false,replies:[{who:"黒羽 シン",text:"震える手でマイクを握る姿、悪くなかった"}]}
+ ],
+ shorts:[{face:"ゆ",title:"新曲サビだけ先行公開",cap:"文化祭でフルやるよ！来てね！",comments:"レオ：音響は任せろ / シン：良い曲だ",bg:gradWall("#ff7eb6","#ffd76a")},{face:"ゆ",title:"プリン食べ比べ",cap:"固め派の本気レビュー",comments:"レオ：またプリンか",bg:gradWall("#ffb300","#ff9ec6")}]
+},
+{
+ id:"shin",name:"黒羽 シン",sub:"無口な文芸部員 / 17歳",initial:"シ",color:"#9aa3b2",
+ personality:"無口で毒舌、でも観察眼が鋭く、人の変化にすぐ気づく。言葉は少ないが重い。",
+ trait:"quiet",caseStyle:"leather",osTheme:"mono",iconStyle:"glass",
+ wall:gradWall("#1a1a1e","#3a3f4a"),wallName:"雨の図書室",
+ bio:"文芸部。短編を書いている。口癖は『…悪くない』。最大級の褒め言葉である。",
+ replies:{greet:["…勝手に見ろ。隠すものはない。…多分。","来たか。静かにしてくれると助かる。"],happy:["…悪くない気分だ。珍しい。","ふ。…笑ってない。気のせいだ。"],sad:["無理に喋るな。隣に座る。それでいいだろ。","…俺もそういう日はある。雨の日みたいなものだ。"],love:["……長く生きてきたが、その言葉は効くな。","…ありがとう。言葉で返すのは苦手だが、覚えておく。"],night:["夜は嫌いじゃない。お前もか。","…眠れないなら、俺の原稿の感想でも聞くか。"],def:["…面白い視点だ。メモした。","続けて聞こう。悪くない話だ。","…お前は、観察が鋭いな。"]},
+ threads:[
+  {id:"t-leo2",who:"葛城 レオ",initial:"レ",color:"#00e5ff",msgs:[["them","原稿のラスト、直した。読め"],["me","…読んだ。前より良い。沈黙が効いている"],["them","お前の『良い』は信用できる。ありがとな"]]},
+  {id:"t-yura2",who:"白瀬 ゆら",initial:"ゆ",color:"#ff7eb6",msgs:[["them","歌詞ありがとう！シンくんの言葉で曲が締まった！"],["me","…礼はいい。本番、見に行く"],["them","ほんと！？一番前で見てね！"]]},
+  {id:"t-user",who:"あなた（スマホの持ち主の…？）",initial:"あ",color:"#2fbf71",msgs:[["them","人のスマホを覗く趣味か。…責めはしない。俺も人の観察が仕事だ"],["them","秘密メモの鍵は、俺の好きな飲み物だ。分かるか？"]]}
+ ],
+ notes:[
+  {title:"原稿メモ #12",body:"ラストは説明するな。沈黙に語らせろ。タイトルは『雨のあと』で確定。"},
+  {title:"好きなものリスト",body:"雨の日の図書室 / ブラックコーヒー / 活字 / 静かな人（うるさい人も、たまには悪くない）"},
+  {title:"観察記録",body:"レオ：甘いものに弱い。ゆら：緊張するとリボンを触る。二人とも、文化祭が楽しみなのだと思う。"},
+  {title:"極秘メモ",locked:true,hint:"ヒント：シンが毎日飲む、苦い飲み物。答えは『コーヒー』",pass:"コーヒー",body:"文化祭、文芸部の展示は地味だ。でもゆらのステージは見に行く。レオの音響も気になる。…二人とも眩しい。俺は端で見るのが似合いだと思っていたが、最近は、混ざりたいと思う日もある。書くなと言われても、これは日記だ。"}
+ ],
+ gallery:[
+  {src:svgArt("#1a1a1e","#5a6472","RAIN","LIBRARY"),title:"雨の図書室",date:"2026-10-05",cap:"一番落ち着く場所。"},
+  {src:svgArt("#2b1a10","#8a5a2b","COFFEE",""),title:"いつもの席のコーヒー",date:"2026-11-20",cap:"苦いのがいい。"},
+  {src:svgArt("#101820","#9aa3b2","MS","DRAFT"),title:"原稿の山",date:"2026-11-27",cap:"捨てた分だけ、良くなる。"},
+  {src:svgArt("#3a3f4a","#e8ecf0","SKY","AFTER RAIN"),title:"雨上がり",date:"2026-12-01",cap:"…悪くない空だった。"}
+ ],
+ browserHist:["短編 小説 書き方 ラスト","コーヒー ブラック おすすめ 豆","雨の音 集中 BGM","人の観察 日記 書き方","褒め方 ストレート 照れる"],
+ bookmarks:[{t:"文芸誌 投稿ページ",u:"mag.example/submit"},{t:"図書館 蔵書検索",u:"library.example/search"},{t:"文化祭 公式ページ",u:"school.example/fes"}],
+ news:[{t:"文芸部の冊子『雨のあと』、校内で静かな人気",b:"派手さはないが、読後に残る余韻が評判。作者は取材に『…悪くない』とだけ答えた。"},{t:"図書館、雨の日の来館者が過去最多",b:"『雨の日こそ本』という流れが若い世代に広がっているという。"}],
+ playlist:[{title:"Rain Library",genre:"Lo-Fi",bpm:60,notes:[220,261.6,329.6,392]},{title:"Black Coffee",genre:"Lo-Fi",bpm:64,notes:[196,233.1,293.7,349.2]},{title:"Silent Page",genre:"Cyber Ambient",bpm:88,notes:[174.6,220,261.6,329.6]}],
+ posts:[
+  {id:"shin-p1",who:"黒羽 シン",handle:"@shin_quiet",initial:"シ",color:"#9aa3b2",text:"新作『雨のあと』、完成。読むかどうかは任せる。…読んでくれたら、悪くない。",likes:67,liked:false,replies:[{who:"白瀬 ゆら",text:"読んだ！最後のページで泣いた！！"}]},
+  {id:"shin-p2",who:"黒羽 シン",handle:"@shin_quiet",initial:"シ",color:"#9aa3b2",text:"裏垢の本音：うるさい二人の間にいると、静けさの意味が変わる。悪くない変化だ。",likes:94,liked:false,replies:[{who:"葛城 レオ",text:"うるさいのはゆらだけだ。…俺もか"}]}
+ ],
+ shorts:[{face:"シ",title:"朗読『雨のあと』冒頭",cap:"静かに聞いてくれ",comments:"ゆら：声いい…！ / レオ：録音の音質は俺が見た方がいいな",bg:gradWall("#14141a","#3a3f4a")},{face:"シ",title:"雨の日の図書室ツアー",cap:"俺の席はここだ",comments:"ゆら：今度一緒に行く！",bg:gradWall("#1a2027","#46505e")}]
+}
+]};}
+</script>
+<script>
+"use strict";
+var SAVE_KEY="personaPhoneV1";
+var DB;
+try{var raw=localStorage.getItem(SAVE_KEY);DB=raw?JSON.parse(raw):defaultData();if(!DB.chars||!DB.chars.length)DB=defaultData();}catch(e){DB=defaultData();}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(DB));}catch(e){toast("保存容量オーバー…画像を減らしてね");}}
+function cur(){for(var i=0;i<DB.chars.length;i++)if(DB.chars[i].id===DB.currentId)return DB.chars[i];return DB.chars[0];}
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];});}
+function toast(t){var x=el("toast");x.textContent=t;x.classList.add("on");setTimeout(function(){x.classList.remove("on");},1900);}
+var APPS=[
+ {id:"msg",name:"メッセージ",label:"MSG",color:"#2fbf71"},
+ {id:"notes",name:"メモ帳",label:"NOTE",color:"#f5b301"},
+ {id:"gallery",name:"ギャラリー",label:"PIC",color:"#ff7eb6"},
+ {id:"browser",name:"ブラウザ",label:"WEB",color:"#2e86ff"},
+ {id:"music",name:"ミュージック",label:"♪",color:"#7b2ff7"},
+ {id:"sns",name:"SNS",label:"SNS",color:"#111827"},
+ {id:"settings",name:"設定",label:"SET",color:"#5a6472"}
+];
+function showScreen(id){["lockScreen","homeScreen","appScreen"].forEach(function(s){el(s).classList.toggle("on",s===id);});}
+function applyChar(){
+ var c=cur(),p=el("phone");
+ p.className="phone "+("case-"+c.caseStyle);p.dataset.os=c.osTheme;p.dataset.icons=c.iconStyle;
+ document.documentElement.style.setProperty("--accent",c.color);
+ el("lockWall").style.background=c.wall&&c.wall.indexOf("data:")===0?"url("+c.wall+") center/cover":c.wall;
+ el("homeWall").style.background=el("lockWall").style.background;
+ el("lockName").textContent=c.name+" さんのスマホ";
+ el("homeName").textContent=c.name;el("homeSub").textContent=c.sub;
+ var av=el("homeAvatar");av.textContent=c.avatarData?"":c.initial;av.style.background=c.avatarData?"url("+c.avatarData+") center/cover":c.color;
+ el("lockNotifs").innerHTML='<div class="notif"><b>メッセージ</b><span>新着メッセージがあります（タップで中身をチェック）</span></div><div class="notif"><b>'+esc(c.name)+'</b><span>'+esc(c.bio.slice(0,42))+'…</span></div>';
+ renderSwitcher();renderHome();save();
+}
+function renderSwitcher(){
+ el("charSwitch").innerHTML=DB.chars.map(function(c){return '<button data-cid="'+c.id+'" class="'+(c.id===DB.currentId?"on":"")+'">'+esc(c.name)+'<small>'+esc(c.sub.split("/")[0])+'</small></button>';}).join("")+'<button id="addCharBtn">＋ 新規キャラ<small>設定から作成</small></button>';
+ Array.prototype.forEach.call(el("charSwitch").querySelectorAll("[data-cid]"),function(b){b.onclick=function(){DB.currentId=b.dataset.cid;stopMusic();applyChar();showScreen("lockScreen");toast(cur().name+" のスマホに切替");};});
+ el("addCharBtn").onclick=function(){createChar();};
+}
+function iconStyleFor(app,c){
+ if(c.iconImgs&&c.iconImgs[app.id])return "background-image:url("+c.iconImgs[app.id]+")";
+ return "";
+}
+function renderHome(){
+ var c=cur();
+ var html=APPS.map(function(a){
+  var custom=c.iconImgs&&c.iconImgs[a.id];
+  var st=custom?'style="background-image:url('+custom+');color:transparent"':'style="background-color:'+(el("phone").dataset.icons==="flat"||el("phone").dataset.icons==="pixel"?a.color:"")+'"';
+  if(el("phone").dataset.icons==="neon"&&!custom)st='style="color:'+a.color+';border-color:'+a.color+'"';
+  var badge=a.id==="msg"?'<span class="badge">2</span>':"";
+  return '<button class="appicon" data-app="'+a.id+'"><span class="ic" '+st+'>'+(custom?"":esc(a.label))+badge+'</span>'+a.name+'</button>';
+ }).join("");
+ el("appGrid").innerHTML=html;
+ el("dock").innerHTML=APPS.slice(0,4).map(function(a){return '<button class="appicon" data-app="'+a.id+'"><span class="ic" style="background-color:'+a.color+'">'+esc(a.label)+'</span></button>';}).join("");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-app]"),function(b){b.onclick=function(){openApp(b.dataset.app);};});
+}
+function createChar(){
+ var n=DB.chars.length+1,id="c"+Date.now();
+ DB.chars.push({id:id,name:"新しいキャラ"+n,sub:"未設定 / ？歳",initial:"新",color:"#ff9f43",personality:"設定アプリで性格を書いてね。",trait:"genki",caseStyle:"clear",osTheme:"ios",iconStyle:"flat",wall:gradWall("#576574","#222f3e"),bio:"まだ何も決まっていない、新しいスマホの持ち主。",replies:{greet:["はじめまして！よろしくね！"],happy:["嬉しい！"],sad:["大丈夫、そばにいるよ。"],love:["ありがとう、大好きだよ。"],night:["おやすみ、良い夢を。"],def:["なるほど！もっと聞かせて。"]},threads:[{id:"u"+Date.now(),who:"あなた（スマホの持ち主の…？）",initial:"あ",color:"#2fbf71",msgs:[["them","新しいスマホへようこそ！設定アプリで私を自由に作ってね。"]]}],notes:[{title:"最初のメモ",body:"設定アプリで好きに編集してね。"},{title:"極秘メモ",locked:true,hint:"ヒント：答えは『ひみつ』",pass:"ひみつ",body:"ここに秘密を書いてね。"}],gallery:[],browserHist:["新しいことを調べたい"],bookmarks:[],news:[{t:"新しい物語が始まる",b:"まっさらなスマホに、最初の記録が刻まれた。"}],playlist:[{title:"First Note",genre:"Lo-Fi",bpm:76,notes:[261.6,329.6,392,440]}],posts:[],shorts:[]});
+ DB.currentId=id;applyChar();showScreen("lockScreen");toast("新規キャラを作成！設定アプリで編集してね");
+}
+/* clock */
+function tick(){var d=new Date(),hh=String(d.getHours()).padStart(2,"0"),mm=String(d.getMinutes()).padStart(2,"0");
+ Array.prototype.forEach.call(document.querySelectorAll(".sb-time"),function(x){x.textContent=hh+":"+mm;});
+ el("lockClock").textContent=hh+":"+mm;el("homeClock").textContent=hh+":"+mm;
+ var days=["日","月","火","水","木","金","土"];var ds=(d.getMonth()+1)+"月"+d.getDate()+"日（"+days[d.getDay()]+"）";
+ el("lockDate").textContent=ds;el("homeDate").textContent=ds;}
+setInterval(tick,1000);tick();
+/* lock unlock: tap + swipe up */
+(function(){var y0=null,s=el("lockScreen");
+ s.addEventListener("touchstart",function(e){y0=e.touches[0].clientY;},{passive:true});
+ s.addEventListener("touchend",function(e){if(y0!==null&&y0-e.changedTouches[0].clientY>40){showScreen("homeScreen");}y0=null;},{passive:true});
+ s.addEventListener("click",function(){if(el("lockScreen").classList.contains("on"))showScreen("homeScreen");});
+})();
+el("island").onclick=function(){if(music.playing||music.track){showScreen("appScreen");openApp("music");}};
+function goHome(){showScreen("homeScreen");}
+function appHead(title,extra){return '<div class="apphead"><button class="back" onclick="goHome()">← ホーム</button><h2>'+title+'</h2><span class="sp"></span>'+(extra||"")+'</div>';}
+function openApp(id){
+ showScreen("appScreen");
+ var m=el("appMount");
+ if(id==="msg")renderMsg(m);else if(id==="notes")renderNotes(m);else if(id==="gallery")renderGallery(m);
+ else if(id==="browser")renderBrowser(m);else if(id==="music")renderMusic(m);else if(id==="sns")renderSNS(m);
+ else if(id==="settings")renderSettings(m);
+}
+</script>
+<script>
+"use strict";
+/* ===== Messages ===== */
+var msgThreadId=null;
+function renderMsg(m){
+ var c=cur();
+ if(!msgThreadId||!c.threads.some(function(t){return t.id===msgThreadId;})){
+  m.innerHTML=appHead("メッセージ")+'<div class="appbody">'+c.threads.map(function(t){
+   var last=t.msgs[t.msgs.length-1];
+   return '<button class="thread" data-th="'+t.id+'"><span class="avatar" style="background:'+t.color+'">'+esc(t.initial)+'</span><span><b>'+esc(t.who)+'</b><div class="pv">'+esc(last?last[1]:"")+'</div></span></button>';
+  }).join("")+'<p class="small">「あなた」のトークでは、選択肢や自由入力で実際に会話できます。他キャラとの履歴は読み専用です。</p></div>';
+  Array.prototype.forEach.call(m.querySelectorAll("[data-th]"),function(b){b.onclick=function(){msgThreadId=b.dataset.th;renderMsg(m);};});
+  return;
+ }
+ var t=null;c.threads.forEach(function(x){if(x.id===msgThreadId)t=x;});
+ var isUser=t.who.indexOf("あなた")===0;
+ m.innerHTML=appHead(esc(t.who),'<button class="btn ghost sm" id="msgBack">一覧</button>')+
+ '<div class="appbody"><div class="chatlog" id="chatLog">'+t.msgs.map(function(mm){return '<div class="msg '+(mm[0]==="me"?"me":"them")+'">'+esc(mm[1])+'</div>';}).join("")+'</div></div>'+
+ (isUser?'<div class="choices"><button class="chip" data-ch="こんにちは！">こんにちは！</button><button class="chip" data-ch="今日は嬉しいことがあったよ">嬉しい報告</button><button class="chip" data-ch="ちょっと落ち込んでる…">落ち込んでる…</button><button class="chip" data-ch="大好きだよ">大好きだよ</button><button class="chip" data-ch="もう夜遅いね">もう夜遅いね</button></div><div class="chatbar"><input type="text" id="chatInput" placeholder="メッセージを入力"><button class="btn" id="chatSend">送信</button></div>':'<div class="chatbar"><span class="small">このトークは履歴の閲覧専用です</span></div>');
+ el("msgBack").onclick=function(){msgThreadId=null;renderMsg(m);};
+ var log=el("chatLog");if(log)log.parentElement.scrollTop=99999;
+ if(isUser){
+  var send=function(txt){
+   txt=(txt||el("chatInput").value).trim();if(!txt)return;
+   t.msgs.push(["me",txt]);save();renderMsg(m);
+   var log2=el("chatLog");
+   setTimeout(function(){
+    var mm2=el("appMount");var lg=mm2.querySelector(".appbody");
+    var ty=document.createElement("div");ty.className="typing";ty.textContent=cur().name+" が入力中…";lg.appendChild(ty);lg.scrollTop=99999;
+    setTimeout(function(){ty.remove();t.msgs.push(["them",autoReply(cur(),txt)]);save();renderMsg(el("appMount"));},1100);
+   },250);
+  };
+  el("chatSend").onclick=function(){send();};
+  el("chatInput").addEventListener("keydown",function(e){if(e.key==="Enter")send();});
+  Array.prototype.forEach.call(m.querySelectorAll("[data-ch]"),function(b){b.onclick=function(){send(b.dataset.ch);};});
+ }
+}
+function autoReply(c,text){
+ var r=c.replies,k="def";
+ if(/こんにちは|やっほ|hello|hi|おはよ/.test(text))k="greet";
+ else if(/嬉しい|うれしい|やった|成功|合格|楽しい|最高/.test(text))k="happy";
+ else if(/落ち込|つらい|悲しい|しんどい|泣|疲れ/.test(text))k="sad";
+ else if(/好き|大好き|愛し/.test(text))k="love";
+ else if(/夜|おやすみ|眠|遅い/.test(text))k="night";
+ var arr=r[k]||r.def;return arr[Math.floor(Math.random()*arr.length)];
+}
+/* ===== Notes ===== */
+var unlockedNotes={};
+function renderNotes(m){
+ var c=cur();
+ m.innerHTML=appHead("メモ帳")+'<div class="appbody">'+c.notes.map(function(n,i){
+  if(n.locked&&!unlockedNotes[c.id+":"+i]){
+   return '<div class="card"><b class="t">極秘メモ（ロック中）</b><p class="small" style="margin:6px 0">'+esc(n.hint||"")+'</p><div style="display:flex;gap:6px"><input type="password" id="np'+i+'" placeholder="パスワード"><button class="btn" data-unlock="'+i+'">解除</button></div></div>';
+  }
+  return '<div class="card"><b class="t">'+esc(n.title)+'</b><p style="font-size:13.5px;line-height:1.7;white-space:pre-wrap;margin-top:6px">'+esc(n.body)+'</p></div>';
+ }).join("")+'</div>';
+ Array.prototype.forEach.call(m.querySelectorAll("[data-unlock]"),function(b){b.onclick=function(){
+  var i=+b.dataset.unlock,v=el("np"+i).value;
+  if(v===c.notes[i].pass){unlockedNotes[c.id+":"+i]=true;toast("ロック解除！");renderNotes(m);}else toast("パスワードが違うみたい…ヒントを見てね");
+ };});
+}
+/* ===== Gallery ===== */
+function renderGallery(m){
+ var c=cur();
+ m.innerHTML=appHead("ギャラリー",'<button class="btn sm" id="galAdd">＋ 写真追加</button>')+'<input type="file" id="galFile" accept="image/*" style="display:none"><div class="appbody"><div id="galForm"></div><div class="ggrid">'+
+ c.gallery.map(function(g,i){return '<div class="gitem" data-gi="'+i+'" style="background-image:url('+g.src+')"><span>'+esc(g.title)+'</span></div>';}).join("")+
+ '</div>'+(c.gallery.length?"":'<p class="small">まだ写真がありません。「＋写真追加」からアップロードできます。</p>')+'</div>';
+ Array.prototype.forEach.call(m.querySelectorAll("[data-gi]"),function(d){d.onclick=function(){
+  var g=c.gallery[+d.dataset.gi];el("viewerImg").style.backgroundImage="url("+g.src+")";
+  el("viewerCap").innerHTML="<b>"+esc(g.title)+"</b>　"+esc(g.date)+"<br>"+esc(g.cap);el("viewer").classList.add("on");
+ };});
+ el("galAdd").onclick=function(){el("galFile").click();};
+ el("galFile").onchange=function(){
+  var f=this.files[0];if(!f)return;var rd=new FileReader();
+  rd.onload=function(){
+   el("galForm").innerHTML='<div class="card"><b class="t">写真を追加</b><label class="fl">タイトル</label><input type="text" id="gfT" value="新しい思い出"><label class="fl">日付</label><input type="text" id="gfD" value="'+new Date().toISOString().slice(0,10)+'"><label class="fl">一言コメント</label><input type="text" id="gfC" placeholder="この写真について"><button class="btn" id="gfSave" style="margin-top:10px">保存する</button></div>';
+   el("gfSave").onclick=function(){
+    c.gallery.unshift({src:rd.result,title:el("gfT").value||"無題",date:el("gfD").value,cap:el("gfC").value});save();toast("写真を追加しました");renderGallery(m);};
+  };rd.readAsDataURL(f);
+ };
+}
+el("viewerClose").onclick=function(){el("viewer").classList.remove("on");};
+/* ===== Browser ===== */
+function renderBrowser(m){
+ var c=cur(),tab=renderBrowser.tab||"hist";
+ var body="";
+ if(tab==="hist")body='<div class="card"><b class="t">検索履歴</b>'+c.browserHist.map(function(h){return '<p style="font-size:13.5px;padding:8px 0;border-bottom:1px dashed var(--line)">'+esc(h)+'</p>';}).join("")+'</div>';
+ else if(tab==="book")body='<div class="card"><b class="t">ブックマーク</b>'+c.bookmarks.map(function(b){return '<p style="font-size:13.5px;padding:8px 0;border-bottom:1px dashed var(--line)"><b>'+esc(b.t)+'</b><br><span class="small">'+esc(b.u)+'</span></p>';}).join("")+'</div>';
+ else body=c.news.map(function(n,i){return '<div class="card"><b class="t">'+esc(n.t)+'</b><p class="small" id="news'+i+'" style="display:none;margin-top:7px;font-size:13px;color:var(--txt)">'+esc(n.b)+'</p><button class="btn ghost sm" data-news="'+i+'" style="margin-top:8px">記事を読む</button></div>';}).join("");
+ m.innerHTML=appHead("ブラウザ")+'<div class="appbody"><div class="chiprow" style="margin-bottom:11px"><button class="chip '+(tab==="hist"?"on":"")+'" data-bt="hist">検索履歴</button><button class="chip '+(tab==="book"?"on":"")+'" data-bt="book">ブックマーク</button><button class="chip '+(tab==="news"?"on":"")+'" data-bt="news">ニュース</button></div>'+body+'</div>';
+ Array.prototype.forEach.call(m.querySelectorAll("[data-bt]"),function(b){b.onclick=function(){renderBrowser.tab=b.dataset.bt;renderBrowser(m);};});
+ Array.prototype.forEach.call(m.querySelectorAll("[data-news]"),function(b){b.onclick=function(){var p=el("news"+b.dataset.news);p.style.display=p.style.display==="none"?"block":"none";};});
+}
+</script>
+<script>
+"use strict";
+/* ===== Music: Web Audio generative player ===== */
+var music={ctx:null,timer:null,playing:false,track:null,charId:null,step:0};
+function ensureCtx(){if(!music.ctx){try{music.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(music.ctx&&music.ctx.state==="suspended")music.ctx.resume();}
+function tone(freq,t0,dur,type,vol){
+ var ctx=music.ctx,o=ctx.createOscillator(),g=ctx.createGain();
+ o.type=type;o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);
+ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(vol,t0+0.04);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+ o.start(t0);o.stop(t0+dur+0.05);
+}
+function playTrack(ci,ti){
+ ensureCtx();if(!music.ctx){toast("この端末では音が出せませんでした");return;}
+ var c=DB.chars.filter(function(x){return x.id===ci;})[0];if(!c)return;
+ stopMusic();
+ music.track=c.playlist[ti];music.charId=ci;music.step=0;music.playing=true;
+ var beat=60/music.track.bpm;
+ var loop=function(){
+  if(!music.playing)return;
+  var ctx=music.ctx,now=ctx.currentTime+0.06,notes=music.track.notes,s=music.step;
+  var root=notes[s%notes.length];
+  tone(root,now,beat*1.8,"sine",0.16);tone(root*2,now,beat*0.9,"triangle",0.05);
+  if(s%4===0){tone(notes[0]/2,now,beat*3.6,"sine",0.14);}
+  if(s%2===0){tone(root*3,now+beat*0.5,beat*0.4,"sine",0.03);}
+  music.step++;
+  music.timer=setTimeout(loop,beat*1000);
+ };
+ loop();updateIsland();
+ if(el("appScreen").classList.contains("on"))renderMusic(el("appMount"));
+}
+function stopMusic(){music.playing=false;if(music.timer)clearTimeout(music.timer);music.timer=null;updateIsland();}
+function updateIsland(){
+ var isl=el("island");
+ if(music.playing&&music.track){isl.classList.add("playing");el("islandText").textContent="♪ "+music.track.title+" — "+music.track.genre;}
+ else{isl.classList.remove("playing");el("islandText").textContent="PERSONA//PHONE";}
+ var d=document.querySelector(".nowplay .disc");if(d)d.classList.toggle("playing-disc",music.playing);
+}
+function renderMusic(m){
+ var c=cur();
+ m.innerHTML=appHead("ミュージック")+'<div class="appbody"><div class="card nowplay"><div class="disc '+(music.playing?"playing-disc":"")+'"><i></i></div><b class="t">'+(music.track&&music.charId===c.id?esc(music.track.title):"再生中の曲はありません")+'</b><p class="small">'+(music.playing?"上部のミニプレイヤーで、他アプリへ移動しても再生が続きます":"プレイリストから曲を選ぶと、Web Audioで生成したBGMが流れます")+'</p>'+(music.playing?'<button class="btn" id="mStop" style="margin-top:9px">停止</button>':"")+'</div>'+
+ c.playlist.map(function(t,i){return '<button class="track '+(music.playing&&music.track===t?"on":"")+'" data-ti="'+i+'"><span class="no">'+(i+1)+'</span><span><b>'+esc(t.title)+'</b><br><span class="small">'+esc(t.genre)+' / BPM '+t.bpm+'</span></span></button>';}).join("")+'</div>';
+ Array.prototype.forEach.call(m.querySelectorAll("[data-ti]"),function(b){b.onclick=function(){playTrack(c.id,+b.dataset.ti);};});
+ var st=el("mStop");if(st)st.onclick=function(){stopMusic();renderMusic(m);};
+}
+/* ===== SNS ===== */
+var snsTab="tl";
+function renderSNS(m){
+ var c=cur();
+ var head=appHead("SNS")+'<div class="snstabs"><button data-st="tl" class="'+(snsTab==="tl"?"on":"")+'">タイムライン</button><button data-st="short" class="'+(snsTab==="short"?"on":"")+'">ショート動画</button></div>';
+ if(snsTab==="tl"){
+  /* timeline gathers own posts + other chars' posts */
+  var all=[];DB.chars.forEach(function(ch){ch.posts.forEach(function(p){all.push(p);});});
+  m.innerHTML=head+'<div class="appbody">'+all.map(function(p){
+   return '<div class="card post"><div class="phead"><span class="avatar" style="background:'+p.color+'">'+esc(p.initial)+'</span><span><b>'+esc(p.who)+'</b><br><span class="small">'+esc(p.handle)+'</span></span></div><p>'+esc(p.text)+'</p><div class="acts"><button data-like="'+p.id+'" class="'+(p.liked?"liked":"")+'">いいね '+p.likes+'</button><button data-rep="'+p.id+'">返信する</button></div><div class="replybox" id="rb-'+p.id+'">'+p.replies.map(function(r){return '<div class="reply"><b>'+esc(r.who)+'</b>　'+esc(r.text)+'</div>';}).join("")+'<div style="display:flex;gap:6px"><input type="text" id="ri-'+p.id+'" placeholder="返信を書く"><button class="btn sm" data-send="'+p.id+'">送る</button></div></div></div>';
+  }).join("")+'</div>';
+ }else{
+  m.innerHTML=head+'<div class="shorts">'+c.shorts.map(function(s){
+   return '<div class="short"><div class="art" style="background:'+s.bg+'"><span class="face">'+esc(s.face)+'</span><span class="glitch"></span></div><div class="cap"><b>'+esc(s.title)+'</b><p>'+esc(s.cap)+'</p><div class="cm">コメント：'+esc(s.comments)+'</div></div></div>';
+  }).join("")+(c.shorts.length?"":'<p class="small" style="padding:14px">ショート動画はまだありません</p>')+'</div>';
+ }
+ Array.prototype.forEach.call(m.querySelectorAll("[data-st]"),function(b){b.onclick=function(){snsTab=b.dataset.st;renderSNS(m);};});
+ Array.prototype.forEach.call(m.querySelectorAll("[data-like]"),function(b){b.onclick=function(){
+  DB.chars.forEach(function(ch){ch.posts.forEach(function(p){if(p.id===b.dataset.like){p.liked=!p.liked;p.likes+=p.liked?1:-1;}});});save();renderSNS(m);};});
+ Array.prototype.forEach.call(m.querySelectorAll("[data-rep]"),function(b){b.onclick=function(){el("rb-"+b.dataset.rep).classList.toggle("on");};});
+ Array.prototype.forEach.call(m.querySelectorAll("[data-send]"),function(b){b.onclick=function(){
+  var v=el("ri-"+b.dataset.send).value.trim();if(!v)return;
+  DB.chars.forEach(function(ch){ch.posts.forEach(function(p){if(p.id===b.dataset.send)p.replies.push({who:"あなた",text:v});});});save();renderSNS(m);toast("返信しました");};});
+}
+/* ===== Settings ===== */
+var CASES=[["clear","クリア＋ステッカー"],["neon","ネオンサイバー"],["leather","レザー調"],["pastel","パステルシリコン"],["metal","メタルフレーム"],["deco","デコ＋ストラップチャーム"]];
+var OSES=[["cyber","ダークSF・サイバー"],["ios","シンプルモダン（iOS風）"],["y2k","Y2K・平成レトロ"],["pastel","パステルポップ"],["mono","モノクロミニマル"]];
+var ICONS=[["neon","ネオン線画"],["flat","フラットポップ"],["glass","グラスモーフィズム"],["pixel","ドット絵風"]];
+function opts(list,val){return list.map(function(o){return '<option value="'+o[0]+'" '+(o[0]===val?"selected":"")+'>'+o[1]+'</option>';}).join("");}
+function renderSettings(m){
+ var c=cur();
+ m.innerHTML=appHead("設定")+'<div class="appbody">'+
+ '<div class="card"><b class="t">プロフィール</b>'+
+ '<label class="fl">名前</label><input type="text" id="sName" value="'+esc(c.name)+'">'+
+ '<label class="fl">サブタイトル（肩書き/年齢）</label><input type="text" id="sSub" value="'+esc(c.sub)+'">'+
+ '<label class="fl">テーマカラー</label><input type="color" id="sColor" value="'+c.color+'" style="width:70px;height:38px;padding:2px">'+
+ '<label class="fl">性格・紹介文</label><textarea id="sBio" rows="3">'+esc(c.bio)+'</textarea>'+
+ '<label class="fl">プロフィールアイコン画像（任意）</label><input type="file" id="sAvatar" accept="image/*">'+
+ '<label class="fl">ロック画面の壁紙画像（任意）</label><input type="file" id="sWall" accept="image/*">'+
+ '<label class="fl">立ち絵代わりの英字（ショート動画など）</label><input type="text" id="sInitial" maxlength="2" value="'+esc(c.initial)+'">'+
+ '<button class="btn" id="sSaveProf" style="margin-top:12px">プロフィールを保存</button></div>'+
+ '<div class="card"><b class="t">スマホケース</b><label class="fl">ケースデザイン</label><select id="sCase">'+opts(CASES,c.caseStyle)+'</select>'+
+ '<b class="t" style="display:block;margin-top:16px">UIデザイン（OSテーマ）</b><label class="fl">テーマ</label><select id="sOs">'+opts(OSES,c.osTheme)+'</select>'+
+ '<b class="t" style="display:block;margin-top:16px">アプリアイコン</b><label class="fl">アイコンデザイン</label><select id="sIcons">'+opts(ICONS,c.iconStyle)+'</select>'+
+ '<label class="fl">アイコンの配色一括変更（テーマカラー連動）</label><button class="btn ghost" id="sIconColor">テーマカラーを全アイコンに適用</button>'+
+ '<label class="fl">個別アイコンに画像を設定</label><select id="sIconApp">'+APPS.map(function(a){return '<option value="'+a.id+'">'+a.name+'</option>';}).join("")+'</select><input type="file" id="sIconFile" accept="image/*" style="margin-top:7px">'+
+ '<button class="btn" id="sSaveLook" style="margin-top:12px">ケース・UI・アイコンを保存</button></div>'+
+ '<div class="card"><b class="t">中身の編集</b><p class="small" style="margin:6px 0">メモや検索履歴は、1行に1件で編集できます（メモは「タイトル|本文」の形、改行は \\n と書いてください）。</p>'+
+ '<label class="fl">メモ（タイトル|本文）</label><textarea id="sNotes" rows="5">'+esc(c.notes.filter(function(n){return !n.locked;}).map(function(n){return n.title+"|"+n.body.replace(/\n/g,"\\n");}).join("\n"))+'</textarea>'+
+ '<label class="fl">検索履歴（1行に1件）</label><textarea id="sHist" rows="4">'+esc(c.browserHist.join("\n"))+'</textarea>'+
+ '<button class="btn" id="sSaveData" style="margin-top:12px">中身を保存</button></div>'+
+ '<div class="card"><b class="t">バックアップ</b><p class="small" style="margin:6px 0">全キャラのデータをJSONファイルで書き出し／読み込みできます。データは自動でこの端末に保存されています。</p>'+
+ '<div style="display:flex;gap:7px;flex-wrap:wrap"><button class="btn" id="sExport">JSON書き出し</button><button class="btn ghost" id="sImportBtn">JSON読み込み</button><input type="file" id="sImport" accept=".json,application/json" style="display:none"><button class="btn ghost" id="sNew">＋ 新規キャラ作成</button><button class="btn ghost" id="sReset">初期データに戻す</button></div></div>'+
+ '</div>';
+ function readFile(inp,cb){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){cb(r.result);};r.readAsDataURL(f);}
+ el("sAvatar").onchange=function(){var inp=this;readFile(inp,function(d){c.avatarData=d;save();toast("アイコン画像を設定（保存ボタンで確定）");});};
+ el("sWall").onchange=function(){var inp=this;readFile(inp,function(d){c.wall="url("+d+") center/cover";c.wallData=d;save();});};
+ el("sSaveProf").onclick=function(){c.name=el("sName").value||c.name;c.sub=el("sSub").value;c.color=el("sColor").value;c.bio=el("sBio").value;c.initial=el("sInitial").value||c.initial;applyChar();toast("プロフィールを保存しました");renderSettings(m);};
+ el("sIconColor").onclick=function(){toast("アイコンはテーマカラー（"+c.color+"）で表示されます");};
+ el("sIconFile").onchange=function(){var inp=this,appId=el("sIconApp").value;readFile(inp,function(d){if(!c.iconImgs)c.iconImgs={};c.iconImgs[appId]=d;save();renderHome();toast("アイコン画像を設定しました");});};
+ el("sSaveLook").onclick=function(){c.caseStyle=el("sCase").value;c.osTheme=el("sOs").value;c.iconStyle=el("sIcons").value;applyChar();toast("ケース・UIを保存しました");renderSettings(m);};
+ el("sSaveData").onclick=function(){
+  var locked=c.notes.filter(function(n){return n.locked;});
+  var plain=el("sNotes").value.split("\n").filter(function(l){return l.trim();}).map(function(l){var p=l.split("|");return {title:p[0]||"メモ",body:(p.slice(1).join("|")||"").replace(/\\n/g,"\n")};});
+  c.notes=plain.concat(locked);
+  c.browserHist=el("sHist").value.split("\n").filter(function(l){return l.trim();});
+  save();toast("中身を保存しました");};
+ el("sExport").onclick=function(){
+  var blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="persona-phone-backup.json";a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);};
+ el("sImportBtn").onclick=function(){el("sImport").click();};
+ el("sImport").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d.chars&&d.chars.length){DB=d;save();applyChar();showScreen("lockScreen");toast("読み込み完了！");}else toast("形式が違うファイルみたい…");}catch(e){toast("読み込みに失敗しました");}};r.readAsText(f);};
+ el("sNew").onclick=function(){createChar();};
+ el("sReset").onclick=function(){if(confirm("全データを初期状態に戻しますか？")){DB=defaultData();stopMusic();save();applyChar();showScreen("lockScreen");}};
+}
+/* init */
+applyChar();showScreen("lockScreen");updateIsland();
+</script>
+
+
+
+
+</body>
+</html>

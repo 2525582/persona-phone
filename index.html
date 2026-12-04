@@ -10,19 +10,23 @@
 body{background:#07080c radial-gradient(1000px 600px at 50% -10%,#1b2436,transparent);color:#eef2f7;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:14px 8px 30px}
 button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit}
-.topbar{width:min(430px,100%);display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
-.topbar h1{font-size:19px;letter-spacing:.18em;text-align:center;font-weight:800}
+.topbar{position:relative;width:min(430px,100%);display:flex;align-items:center;gap:10px;margin-bottom:10px;z-index:200}
+.topbar h1{font-size:16px;letter-spacing:.14em;font-weight:800;white-space:nowrap}
 .topbar h1 span{color:var(--accent)}
-.topbar p{text-align:center;font-size:11px;color:#9fb0c3;letter-spacing:.08em}
-.charswitch{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
-.charswitch button{flex:1;min-width:86px;border:1px solid #2b3648;background:#101623;color:#dbe6f2;border-radius:10px;padding:8px 4px;font-size:12px;font-weight:700}
+.topbar p{display:none}
+.menubtn{margin-left:auto;background:#101623;border:1px solid var(--accent);color:#fff;border-radius:11px;padding:9px 14px;font-size:13px;font-weight:800;letter-spacing:.06em;box-shadow:0 0 14px -6px var(--accent)}
+.charswitch{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:7px;background:#0b111df7;border:1px solid #2b3648;border-radius:16px;padding:12px;box-shadow:0 24px 50px -12px #000}
+.charswitch.on{display:flex}
+.charswitch .cs-title{font-size:11px;letter-spacing:.22em;color:#8fa2b8;font-weight:800;padding:0 2px 2px}
+.charswitch button{width:100%;text-align:left;border:1px solid #2b3648;background:#101623;color:#dbe6f2;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700}
 .charswitch button.on{border-color:var(--accent);color:#fff;box-shadow:0 0 0 1px var(--accent),0 0 14px -4px var(--accent)}
-.charswitch button small{display:block;font-weight:400;font-size:10px;color:#8fa2b8;margin-top:2px}
+.charswitch button small{font-weight:400;font-size:11px;color:#8fa2b8;margin-left:8px}
 /* ===== phone frame / cases ===== */
-.phone{position:relative;width:min(400px,100%);aspect-ratio:400/820;max-height:calc(100dvh - 150px);border-radius:52px;padding:11px;transition:.3s;flex:none}
-@media(max-width:480px){.phone{max-height:none;height:calc(100dvh - 140px);aspect-ratio:auto}}
+.phone{position:relative;width:min(400px,97vw);aspect-ratio:390/844;height:min(880px,calc(100dvh - 76px));border-radius:52px;padding:11px;transition:.3s;flex:none}
+@media(max-width:520px){body{padding:8px 3px 12px}.phone{width:100%;height:calc(100dvh - 64px);aspect-ratio:auto;border-radius:44px;padding:8px}.foot{display:none}.topbar{margin-bottom:7px}}
 .case-clear{background:linear-gradient(145deg,#cfd8e3,#8fa0b5);box-shadow:0 30px 60px -20px #000}
-.case-clear .sticker{position:absolute;font-size:11px;font-weight:800;background:#fff;color:#111;border-radius:6px;padding:3px 7px;transform:rotate(-8deg);z-index:3;letter-spacing:.05em}
+.sticker{display:none}
+.case-clear .sticker{display:block;position:absolute;font-size:11px;font-weight:800;background:#fff;color:#111;border-radius:6px;padding:3px 7px;transform:rotate(-8deg);z-index:3;letter-spacing:.05em}
 .case-neon{background:#05060a;border:2px solid var(--accent);box-shadow:0 0 22px -2px var(--accent),0 0 60px -18px var(--accent),inset 0 0 12px -6px var(--accent)}
 .case-leather{background:linear-gradient(145deg,#5a3d2b,#3a2718);box-shadow:0 30px 60px -20px #000,inset 0 0 0 2px #7a5a3e,inset 0 0 24px #0007}
 .case-pastel{background:linear-gradient(145deg,#ffd9e8,#cde7ff);box-shadow:0 30px 60px -22px #7a5a72}
@@ -172,12 +176,41 @@ label.fl{display:block;font-size:11.5px;font-weight:700;color:var(--sub);margin:
 .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:#000d;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;z-index:60;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .foot{text-align:center;font-size:10.5px;color:#5f7186;margin-top:12px;letter-spacing:.12em}
+/* intro */
+.intro{position:fixed;inset:0;z-index:999;background:#05070cd9;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;transition:opacity .45s}
+.intro.hide{opacity:0;pointer-events:none}
+.intro-card{width:min(430px,100%);max-height:92dvh;overflow-y:auto;background:linear-gradient(165deg,#0d1626,#070b14);border:1px solid #2b3648;border-radius:24px;padding:28px 24px 26px;color:#e8f1f9;box-shadow:0 40px 80px -30px #000}
+.intro-card .kicker{font-size:11px;letter-spacing:.3em;color:var(--accent);font-weight:800}
+.intro-card h2{font-size:27px;letter-spacing:.1em;margin:8px 0 4px;font-weight:800}
+.intro-card h2 span{color:var(--accent)}
+.intro-card .lead{font-size:13.5px;line-height:1.8;color:#c3d3e4;margin-bottom:14px}
+.intro-list{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+.intro-list div{background:#101a2c;border:1px solid #22314a;border-radius:13px;padding:10px 13px;font-size:12.5px;line-height:1.65}
+.intro-list b{display:block;font-size:13px;margin-bottom:2px}
+.intro-note{font-size:11.5px;line-height:1.7;color:#8fa2b8;margin-bottom:20px}
+.startbtn{width:100%;background:var(--accent);color:#04121a;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;letter-spacing:.24em;opacity:0;transform:translateY(12px);animation:startIn .6s ease 1s forwards;box-shadow:0 12px 30px -10px var(--accent)}
+@keyframes startIn{to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="intro" id="intro">
+  <div class="intro-card">
+    <div class="kicker">CHARACTER SMARTPHONE EXPERIENCE</div>
+    <h2>PERSONA<span>//</span>PHONE OS</h2>
+    <p class="lead">これは、キャラクターのスマートフォンを実際に操作して「覗き見」できる体験型サイトです。誰かのスマホを借りたみたいに、ロックを解除して、中のアプリを自由に触れます。</p>
+    <div class="intro-list">
+      <div><b>ロック解除から始まる</b>ロック画面をタップ（または上スワイプ）すると、そのキャラのホーム画面に入れます。</div>
+      <div><b>7つのアプリを覗き見</b>メッセージ（実際に返信が来る）／メモ帳（パスワード付きの極秘メモあり）／ギャラリー／ブラウザ／ミュージック／SNS／設定。</div>
+      <div><b>スマホの持ち替え</b>画面上の「スマホ切替」メニューから、3人のキャラ＋自分で作ったキャラのスマホに丸ごと切り替えられます。ケースやUIデザインもキャラごとに変わります。</div>
+      <div><b>自分だけのキャラも作れる</b>設定アプリから、新しいキャラのスマホを新規作成・編集できます。</div>
+    </div>
+    <p class="intro-note">データはあなたの端末の中（ブラウザ）に自動保存されます。外部に送信されることはありません。ミュージックアプリでは音が鳴ります。</p>
+    <button class="startbtn" id="startBtn">はじめる</button>
+  </div>
+</div>
 <div class="topbar">
   <h1>PERSONA<span>//</span>PHONE OS</h1>
-  <p>キャラクターのスマホを、実際に操作して覗き見できる体験型アプリ</p>
+  <button class="menubtn" id="menuBtn">≡ スマホ切替</button>
   <div class="charswitch" id="charSwitch"></div>
 </div>
 
@@ -378,10 +411,12 @@ function applyChar(){
  renderSwitcher();renderHome();save();
 }
 function renderSwitcher(){
- el("charSwitch").innerHTML=DB.chars.map(function(c){return '<button data-cid="'+c.id+'" class="'+(c.id===DB.currentId?"on":"")+'">'+esc(c.name)+'<small>'+esc(c.sub.split("/")[0])+'</small></button>';}).join("")+'<button id="addCharBtn">＋ 新規キャラ<small>設定から作成</small></button>';
- Array.prototype.forEach.call(el("charSwitch").querySelectorAll("[data-cid]"),function(b){b.onclick=function(){DB.currentId=b.dataset.cid;stopMusic();applyChar();showScreen("lockScreen");toast(cur().name+" のスマホに切替");};});
- el("addCharBtn").onclick=function(){createChar();};
+ el("charSwitch").innerHTML='<div class="cs-title">スマホ切替 — 誰のスマホを覗く？</div>'+DB.chars.map(function(c){return '<button data-cid="'+c.id+'" class="'+(c.id===DB.currentId?"on":"")+'">'+esc(c.name)+'<small>'+esc(c.sub)+'</small></button>';}).join("")+'<button id="addCharBtn">＋ 新規キャラ<small>新しいスマホを作る</small></button>';
+ Array.prototype.forEach.call(el("charSwitch").querySelectorAll("[data-cid]"),function(b){b.onclick=function(){DB.currentId=b.dataset.cid;stopMusic();applyChar();showScreen("lockScreen");el("charSwitch").classList.remove("on");toast(cur().name+" のスマホに切替");};});
+ el("addCharBtn").onclick=function(){el("charSwitch").classList.remove("on");createChar();};
 }
+el("menuBtn").onclick=function(e){e.stopPropagation();el("charSwitch").classList.toggle("on");};
+document.addEventListener("click",function(e){var cs=el("charSwitch");if(cs.classList.contains("on")&&!cs.contains(e.target))cs.classList.remove("on");});
 function iconStyleFor(app,c){
  if(c.iconImgs&&c.iconImgs[app.id])return "background-image:url("+c.iconImgs[app.id]+")";
  return "";
@@ -643,6 +678,7 @@ function renderSettings(m){
 }
 /* init */
 applyChar();showScreen("lockScreen");updateIsland();
+el("startBtn").onclick=function(){el("intro").classList.add("hide");};
 </script>
 
 

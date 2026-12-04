@@ -243,7 +243,7 @@ body[data-mode="cool"] .foot{color:#5f7186}
     <div class="intro-list">
       <div><b>ロック解除から始まる</b>ロック画面をタップ（または上スワイプ）すると、そのキャラのホーム画面に入れます。</div>
       <div><b>7つのアプリを覗き見</b>メッセージ（実際に返信が来る）／メモ帳（パスワード付きの極秘メモあり）／ギャラリー／ブラウザ／ミュージック／SNS／設定。</div>
-      <div><b>スマホの持ち替え</b>画面上の「スマホ切替」メニューから、3人のキャラ＋自分で作ったキャラのスマホに丸ごと切り替えられます。ケースやUIデザインもキャラごとに変わります。</div>
+      <div><b>スマホの持ち替え</b>画面上の「スマホ切替」メニューから、西園寺詩織と華園棘薔薇、2人のライバルのスマホに丸ごと切り替えられます。ケースやUIデザインもキャラごとに変わります。</div>
       <div><b>自分だけのキャラも作れる</b>設定アプリから、新しいキャラのスマホを新規作成・編集できます。</div>
     </div>
     <p class="intro-note">データはあなたの端末の中（ブラウザ）に自動保存されます。外部に送信されることはありません。ミュージックアプリでは音が鳴ります。</p>
@@ -322,108 +322,74 @@ function gradWall(c1,c2){return "linear-gradient(160deg,"+c1+","+c2+")";}
 
 /* ============ default data: 3 original characters ============ */
 function defaultData(){
-return {currentId:"yura",brightApplied:true,chars:[
+return {currentId:"shiori",brightApplied:true,castV2:true,mode:"cute",chars:[
 {
- id:"leo",name:"葛城 レオ",sub:"天才気取りのハッカー / 17歳",initial:"レ",color:"#00e5ff",
- personality:"皮肉屋で自信家。でも困ってる人は放っておけない。深夜に活動する夜型。",
- trait:"cool",caseStyle:"neon",osTheme:"cyber",iconStyle:"neon",
- wall:gradWall("#062a3f","#0b0f2a"),wallName:"深海サーバー室",
- bio:"裏の情報屋『K-LEO』。学校では寝てるかスマホ。口癖は『面白くなってきた』。",quote:"覗いてるの、バレてるよ。…まあ、好きにしろ。",
- replies:{greet:["なんだ、俺のスマホ覗いてたのか？…まあいい、好きにしろ。","よお。暇なら付き合え、退屈してたんだ。"],happy:["はっ、悪くない気分だ。お前のおかげかもな。","ふん…悪くない。たまには悪くない。"],sad:["…無理すんな。俺が隣にいてやるから。","辛い時は寝ろ。起きたら一緒に考える。"],love:["…っ、そういうのは直接言え。耳、熱いんだよ。","俺もだ。…これ以上は言わせるな。"],night:["まだ起きてるのか。俺もだ、コードが終わらなくてな。","夜は静かでいい。お前と話すにはちょうどいい。"],def:["面白くなってきた。もっと話せ。","へえ、お前ってそういうこと考えるんだな。","記録した。…冗談だ、半分な。"]},
+ id:"shiori",name:"西園寺 詩織",sub:"完璧主義のお嬢様 / 17歳",initial:"詩",color:"#a83242",
+ personality:"名家の跡取り。完璧主義で負けず嫌い、でも努力家で面倒見がいい。観察眼が鋭い。",
+ trait:"cool",caseStyle:"leather",osTheme:"ios",iconStyle:"glass",
+ wall:gradWall("#7a2436","#2a0d16"),wallName:"深紅の書斎",
+ bio:"西園寺家の跡取り。礼儀・学業・芸術すべて一流であれと育ち、努力でそれに応えてきた。ライバルは華園棘薔薇。",
+ quote:"勝手に見るのは感心しないけど…まあ、特別に許してあげる。",
+ replies:{greet:["あら、あなたでしたか。…私のスマホ、勝手に見るなんて大胆ですね。","ふふ、こんにちは。今日も完璧な一日にしましょう。"],happy:["当然の結果です。…でも、あなたが喜んでくれるなら悪くないわ。","ええ、私も上機嫌よ。努力は裏切らないもの。"],sad:["…無理をしないで。あなたは十分すぎるほど頑張っているわ。","落ち込む時間も、次に勝つための準備よ。そばにいるから。"],love:["…っ、そ、そういうことは、もっと相応しい場で言いなさい…！","ありがとう。…私も、その、同じ気持ちよ。"],night:["まだ起きてるの？明日のために今日は休みなさい。…私ももう寝るわ。","夜更かしは肌にも頭にも悪いわよ。おやすみなさい。"],def:["へえ、面白い考えね。もっと聞かせて。","観察したところ、あなたはなかなか興味深い人ね。","ふふ、記録しておくわ。"]},
  threads:[
-  {id:"t-yura",who:"白瀬 ゆら",initial:"ゆ",color:"#ff7eb6",msgs:[["them","レオくん！明日の文化祭、音響手伝ってくれるって本当！？"],["me","本当だ。ただし報酬はプリン3個な"],["them","まかせて！あと新曲のデモ送るね、感想ちょうだい"],["me","送れ。辛口で返すから覚悟しろ"]]},
-  {id:"t-shin",who:"黒羽 シン",initial:"シ",color:"#9aa3b2",msgs:[["them","例の原稿、読んだ。ラスト一行だけ直せ"],["me","お前が言うなら直す。…で、どこがダメだ"],["them","説明しすぎ。沈黙の方が怖い"],["me","相変わらず容赦ないな。助かる"]]},
-  {id:"t-user",who:"あなた（スマホの持ち主の…？）",initial:"あ",color:"#2fbf71",msgs:[["them","……あれ、このスマホ、なんであなたが持ってるの？"],["them","まあいいや。暇つぶしに付き合って。レオは面白い男だよ"]]}
+  {id:"s-ibara",who:"華園 棘薔薇",initial:"棘",color:"#8e354b",msgs:[["them","やあ詩織。今日のボクも美しいだろう？ Oh Beautiful!!!!"],["me","朝から騒がしいわね。…まあ、否定はしないけど"],["them","素直じゃないなあ。でもその努力家なところ、ボクは嫌いじゃないよ"],["me","…っ、からかうなら帰って。…ありがとう、は言わないわよ"]]},
+  {id:"s-user",who:"あなた（スマホの持ち主の…？）",initial:"あ",color:"#2fbf71",msgs:[["them","あら、あなたがこのスマホを拾ったの？"],["them","中を見るのは許すけど、順番に丁寧にね。私の日常、覗いていいわよ"]]}
  ],
  notes:[
-  {title:"買い物リスト",body:"・エナジードリンク（青いやつ）\n・新しいキーボードのキーキャップ\n・ゆらへの貸しプリンの回収（3個）"},
-  {title:"好きなものリスト",body:"深夜の静けさ / 雨の音 / 解けた時の快感のある謎 / 実は甘いもの全般（秘密）"},
-  {title:"作業メモ 11/30",body:"文化祭の音響データ、バックアップ2重化済み。本番で落としたらゆらが泣く。絶対落とすな俺。"},
-  {title:"極秘メモ",locked:true,hint:"ヒント：俺が一番最初にハッキング（？）した相手の名前。答えは『ゆら』",pass:"ゆら",body:"本当は音響の手伝い、最初からやるつもりだった。プリンは建前。あいつがステージで笑うと、なんか報われるんだよな。…誰にも言うなよ。"}
+  {title:"明日の予定",body:"6:00 起床・紅茶\n7:30 登校\n放課後：生徒会資料の確認、ピアノ練習\n夜：棘薔薇への対策…ではなく、復習"},
+  {title:"好きなものリスト",body:"紅茶（ダージリン）/ 読書 / 努力が実る瞬間 / 静かな書斎 / 実は甘いものも好き（内緒）"},
+  {title:"観察メモ：棘薔薇",body:"・リボンが曲がっている日は、だいたい機嫌がいい\n・褒めると露骨に喜ぶ。分かりやすい人\n・でも実力は本物。観察と直感の鋭さは私以上かもしれない"},
+  {title:"極秘メモ",locked:true,hint:"ヒント：私が絶対に負けたくない相手の名前。答えは『いばら』",pass:"いばら",body:"本当は、負けたくないんじゃない。あの人の隣に立つに相応しい自分でいたいだけ。あの自由さも、才能も、努力する姿も、誰より認めているのは私よ。…絶対に本人には言わないけど。"}
  ],
  gallery:[
-  {src:svgArt("#062a3f","#00e5ff","K","SERVER"),title:"作業部屋の相棒",date:"2026-11-28",cap:"3年戦ったサーバー。もう家族。"},
-  {src:svgArt("#1a0533","#7b2ff7","LIVE","CYBER"),title:"去年のライブハウス",date:"2026-10-19",cap:"音響やった日。耳が死んだ。楽しかった。"},
-  {src:svgArt("#3f2a06","#ffb300","P","PUDDING"),title:"証拠写真",date:"2026-12-01",cap:"ゆらのプリン借り、証拠は押さえた。"},
-  {src:svgArt("#02131f","#38e07a","OK","COMPILE"),title:"徹夜明けの画面",date:"2026-11-15",cap:"エラー0。朝日より美しい。"}
+  {src:svgArt("#7a2436","#a83242","TEA","TIME"),title:"午後の紅茶",date:"2026-11-20",cap:"ダージリンのファーストフラッシュ。完璧な淹れ方だった。"},
+  {src:svgArt("#2a0d16","#7a2436","LIB","RARY"),title:"書斎の窓際",date:"2026-11-08",cap:"一番落ち着く席。観察日記はここで書く。"},
+  {src:svgArt("#a83242","#e8a0ac","ROSE",""),title:"庭の薔薇",date:"2026-10-30",cap:"薔薇を見るたび、あの人を思い出すのは癪だけど。"},
+  {src:svgArt("#40232e","#a83242","NOTE",""),title:"観察ノート",date:"2026-12-01",cap:"小さな変化に気づくことが、私の武器。"}
  ],
- browserHist:["文化祭 音響 トラブル 対処法","キーボード 静音 おすすめ","プリン 通販 まとめ買い","褒められた時 返し方 素直","徹夜 眠気 覚まし方"],
- bookmarks:[{t:"深夜ラジオ アーカイブ",u:"radio.example/night"},{t:"コード置き場（非公開）",u:"git.example/leo-private"},{t:"文化祭 公式ページ",u:"school.example/fes"}],
- news:[{t:"市立図書館、深夜の『謎のアクセス』を発表",b:"先月から深夜帯に図書館の蔵書検索システムへ、丁寧で礼儀正しい検索が繰り返されているという。職員は『誰かが本気で本を探しているだけでは』と笑う。"},{t:"文化祭まであと3日、各クラス準備に熱",b:"今年の目玉は音楽部のステージと、なぜか年々本格化する音響設備。関係者は『機材だけプロ級』と自嘲する。"}],
- playlist:[{title:"Midnight Compile",genre:"Lo-Fi",bpm:72,notes:[261.6,329.6,392,493.9]},{title:"Neon Rain Drive",genre:"Cyber",bpm:104,notes:[220,261.6,329.6,440]},{title:"Blue Screen Heart",genre:"Lo-Fi",bpm:66,notes:[196,246.9,293.7,392]}],
+ browserHist:["紅茶 ダージリン 美味しい淹れ方","礼儀作法 立ち居振る舞い 基本","負けず嫌い 長所 言い換え","観察力 鍛え方 メモ","甘いお菓子 ランキング 人気 内緒で"],
+ bookmarks:[{t:"ACADEMY ARCHIVE ― 詩織と棘薔薇",u:"2525582.github.io/academy-archive"},{t:"CHARACTER ARCHIVE — AFTERIMAGE",u:"2525582.github.io/afterimage"},{t:"紅茶専門店 オンライン",u:"tea.example/shop"}],
+ news:[{t:"学園の生徒会、文化行事の改革案を発表",b:"西園寺詩織を中心にまとまった改革案は『伝統と挑戦の両立』がテーマ。本人は『当然の仕事をしただけ』と語る。"},{t:"庭園の薔薇が見頃、来訪者が増加",b:"深紅の薔薇が満開。関係者の一人は『薔薇には、負けず嫌いな女王が似合う』と笑ったという。"}],
+ playlist:[{title:"Perfect Morning Tea",genre:"Lo-Fi Classic",bpm:68,notes:[261.6,329.6,392,523.3]},{title:"Scarlet Study",genre:"Lo-Fi",bpm:72,notes:[220,261.6,329.6,440]},{title:"Rival Waltz",genre:"Cyber Waltz",bpm:96,notes:[293.7,369.9,440,587.3]}],
  posts:[
-  {id:"leo-p1",who:"葛城 レオ",handle:"@k_leo_night",initial:"レ",color:"#00e5ff",text:"文化祭の音響、本番データ完成。あとは寝て待つだけ。…寝れるわけないだろ、楽しみで。",likes:42,liked:false,replies:[{who:"白瀬 ゆら",text:"レオくん寝て！本番寝坊したら許さないからね！？"}]},
-  {id:"leo-p2",who:"葛城 レオ",handle:"@k_leo_night",initial:"レ",color:"#00e5ff",text:"裏垢で言うけど、甘いものに弱いのは仕様です。バグじゃありません。",likes:128,liked:false,replies:[{who:"黒羽 シン",text:"知ってた。プリンの件で全員知ってる"}]}
+  {id:"shiori-p1",who:"西園寺 詩織",handle:"@shiori_saionji",initial:"詩",color:"#a83242",text:"明日の準備は完璧に終えました。あとは結果で示すだけです。",likes:96,liked:false,replies:[{who:"華園 棘薔薇",text:"その真面目さ、嫌いじゃないよ。でもボクには勝てないなあ"}]},
+  {id:"shiori-p2",who:"西園寺 詩織",handle:"@shiori_saionji",initial:"詩",color:"#a83242",text:"裏垢で本音を言います。努力は、誰にも見られていない時こそ一番美しいと私は思います。",likes:154,liked:false,replies:[{who:"華園 棘薔薇",text:"見てる人は見てるよ。ボクみたいにね"}]}
  ],
- shorts:[{face:"レ",title:"深夜のコーディングASMR風",cap:"エラーが出る音だけが友達だった頃の話",comments:"ゆら：寝なさい / シン：音が良い",bg:gradWall("#02131f","#0b3a4d")},{face:"レ",title:"文化祭まであと3日",cap:"音響チェック中の一コマ（自撮りは慣れない）",comments:"ゆら：レア！保存した！",bg:gradWall("#1a0533","#3a1060")}]
+ shorts:[{face:"詩",title:"紅茶の淹れ方、完璧講座",cap:"温度と時間、すべてに理由があります",comments:"棘薔薇：ボクは飲む専門でいいかな",bg:gradWall("#7a2436","#2a0d16")},{face:"詩",title:"観察力クイズ",cap:"私の変化に気づけるかしら？",comments:"棘薔薇：リボン…じゃなくて髪の分け目だね",bg:gradWall("#a83242","#40232e")}]
 },
 {
- id:"yura",name:"白瀬 ゆら",sub:"学園アイドル部の太陽 / 16歳",initial:"ゆ",color:"#ff7eb6",
- personality:"明るくて全力、ちょっと天然。褒められると全力で喜ぶ。落ち込むとプリンで復活する。",
- trait:"genki",caseStyle:"pastel",osTheme:"pastel",iconStyle:"flat",
- wall:gradWall("#ff9ec6","#a8d8ff"),wallName:"ステージの空",
- bio:"音楽部ボーカル。歌うこととプリンが生きがい。口癖は『えいえいおー！』。",quote:"いらっしゃい！ゆらのスマホ、たくさん触っていいよ！",
- replies:{greet:["わー！ゆらのスマホ見てるの？いらっしゃい！","やっほー！今日もえいえいおー！だよ！"],happy:["えへへ、ゆらも今すっごく嬉しい！一緒だね！","やったやった！プリンでお祝いしよ！"],sad:["だいじょうぶ…？ゆらが歌うから、元気チャージしてね。","泣いていいんだよ。そばにいるから。"],love:["えっ、ええっ！？ゆ、ゆらも…その、だいすき…！","照れる…でも嬉しい。ありがとう、大切にするね。"],night:["まだ起きてるの？ゆらも練習してた！でもそろそろ寝よ？","おやすみ前に一曲だけ…って、もう寝なきゃ！"],def:["へえー！それ面白い！もっと聞かせて！","ゆらメモした！今度試してみるね！","うんうん、それでそれで？"]},
+ id:"ibara",name:"華園 棘薔薇",sub:"自称・絶対的美の申し子 / 17歳・9月5日生・173cm",initial:"棘",color:"#8e354b",
+ personality:"金髪長髪に亡き母の形見の黒い大きなリボン。自らの美しさに絶対の自信を持つナルシストだが、他人を見下さず、努力する人を称える。一人称はボク。",
+ trait:"genki",caseStyle:"deco",osTheme:"mono",iconStyle:"glass",
+ wall:gradWall("#8e354b","#241019"),wallName:"薔薇色の舞台",
+ bio:"華園家の棘薔薇（いばら）。黒い学ランに、後頭部の大きな黒いリボンがトレードマーク。口癖は『Oh Beautiful!!!!』。ライバルは西園寺詩織。",
+ quote:"やあ、ボクのスマホへようこそ。美しいものだけ見ていきなさい。",
+ replies:{greet:["やあ、ボクのスマホへようこそ。美しい一日が始まるね。","Oh、珍しいお客さんだ。ボクに会いに来たの？"],happy:["当然だろう？ボクが関われば何でも Beautiful になるのさ。","いいね、その笑顔。実に美しいよ。"],sad:["おや、元気がないね。…ボクが隣にいてあげるから、少し休みなさい。","泣きたい時は泣いていいんだよ。美しい涙もあるんだから。"],love:["…ふふ、ボクを射止めるつもり？上等だよ。ボクも君が好きだ。","Oh…その言葉、ボクの心にしまっておくよ。"],night:["夜はボクの美しさが映える時間さ。…でも君はもう寝なさい。","Good night。いい夢を。ボクはもう少し起きてるよ。"],def:["面白い！君って人は実に Interesting だね。","へえ、もっと聞かせて。ボクは面白い話が大好きさ。","詩織にも聞かせたいな、その話。"]},
  threads:[
-  {id:"t-leo",who:"葛城 レオ",initial:"レ",color:"#00e5ff",msgs:[["them","デモ聞いた。サビ前、半音上げろ。化ける"],["me","ほんと！？やってみる！レオくん天才！"],["them","…プリン、楽しみにしてる"],["me","3個じゃ足りないかも、4個にするね！"]]},
-  {id:"t-shin",who:"黒羽 シン",initial:"シ",color:"#9aa3b2",msgs:[["them","新曲の歌詞、見せて。添削する"],["me","わーい！シンくんの言葉、信頼してる！"],["them","…信頼は重いな。でも、悪くない曲だ"]]},
-  {id:"t-user",who:"あなた（スマホの持ち主の…？）",initial:"あ",color:"#2fbf71",msgs:[["them","ゆらのスマホへようこそ！好きなだけ見ていいよ"],["them","秘密の日記は…パスワード当ててみてね？当てたらすごい！"]]}
+  {id:"i-shiori",who:"西園寺 詩織",initial:"詩",color:"#a83242",msgs:[["them","棘薔薇、今日のリボン、曲がってるわよ"],["me","Oh…教えてくれてありがとう、詩織。…直してくれる？"],["them","…仕方ないわね。ほら、動かないで"],["me","（この時間、嫌いじゃないんだよなあ）"]]},
+  {id:"i-user",who:"あなた（スマホの持ち主の…？）",initial:"あ",color:"#2fbf71",msgs:[["them","ボクのスマホを手に取った君、センスがいいね。"],["them","好きなだけ見ていいよ。ボクの日常は、誰が見ても Beautiful だからさ"]]}
  ],
  notes:[
-  {title:"今日の練習メモ",body:"サビ前は半音上げる（レオくん案）。声が裏返らないように腹筋！"},
-  {title:"好きなものリスト",body:"プリン（固め派）/ 歌うこと / みんなの笑顔 / 新しいリボン / レオくんの辛口感想（実は嬉しい）"},
-  {title:"文化祭チェック",body:"衣装OK、喉の調子OK、あとは本番で思いっきり楽しむだけ！"},
-  {title:"極秘日記",locked:true,hint:"ヒント：ゆらが一番大好きなおやつの名前。答えは『プリン』",pass:"プリン",body:"実は本番前、いつもすごく緊張してる。手が震える。でもステージからみんなが見えると、全部吹っ飛ぶんだ。…あと、音響ブースのレオくんが見えると安心する。内緒ね。"}
+  {title:"好きなものリスト",body:"甘いお菓子 / 綺麗な小物 / 自分のペースの時間 / 面白い人 / 詩織をからかうこと"},
+  {title:"嫌いなものメモ",body:"縛られること / 退屈な時間 / 見た目だけで判断されること / ボクの願いを無視されること"},
+  {title:"観察メモ：詩織",body:"・あの子は努力の天才。誰も見てない所で一番頑張ってる\n・負けず嫌いは、ボクへの対抗心だけじゃない。自分への厳しさだ\n・紅茶を淹れる手つきが、実は一番美しい"},
+  {title:"極秘メモ",locked:true,hint:"ヒント：ボクが結ぶのが致命的に下手な、母の形見。答えは『リボン』",pass:"リボン",body:"このリボンは亡き母の形見で、替える気は一生ない。ボクは結ぶのが致命的に下手で、いつも曲がってしまう。…でも詩織に結んでもらった日は、一日中機嫌がいいんだ。本人には絶対に言わないけどね。"}
  ],
  gallery:[
-  {src:svgArt("#ff9ec6","#ffd76a","LIVE","STAGE"),title:"初めてのステージ",date:"2026-04-12",cap:"緊張で死にそうだった日。今のゆらの原点。"},
-  {src:svgArt("#a8d8ff","#ffffff","SKY","MEMORY"),title:"屋上の空",date:"2026-09-03",cap:"練習後に見た空。歌いたくなる色。"},
-  {src:svgArt("#ffb300","#ff7eb6","P","PUDDING"),title:"固めプリン",date:"2026-11-30",cap:"優勝。固めプリンしか勝たん。"},
-  {src:svgArt("#7b2ff7","#ff7eb6","NEW","SONG"),title:"新曲ジャケット案",date:"2026-12-02",cap:"自分で描いたやつ。どうかな？"}
+  {src:svgArt("#8e354b","#f2c14e","ROSE",""),title:"庭の薔薇とボク",date:"2026-11-15",cap:"どっちが主役かって？もちろんボクさ。"},
+  {src:svgArt("#241019","#8e354b","RIBBON",""),title:"母の形見のリボン",date:"2026-09-05",cap:"誕生日に撮った一枚。大切なもの。"},
+  {src:svgArt("#f2c14e","#ff9ec6","SWEETS",""),title:"新作スイーツ",date:"2026-11-28",cap:"甘いものは正義。詩織にも分けてあげようかな。"},
+  {src:svgArt("#1c1c22","#8e354b","MIRROR",""),title:"朝の身支度",date:"2026-12-02",cap:"今日のボクも完璧。Oh Beautiful!!!!"}
  ],
- browserHist:["ボイトレ 自宅 簡単","固めプリン レシピ 人気","緊張 手の震え 止め方","ステージ衣装 リボン 結び方","辛口 感想 嬉しい なぜ"],
- bookmarks:[{t:"歌詞メモ共有ノート",u:"note.example/yura-songs"},{t:"文化祭 公式ページ",u:"school.example/fes"},{t:"プリン専門店マップ",u:"map.example/pudding"}],
- news:[{t:"音楽部、文化祭ステージの追加公演が決定",b:"昨年の好評を受け、音楽部のステージは2回公演に。出演する白瀬ゆらは『全力で歌います！』と意気込む。"},{t:"駅前に固めプリン専門店がオープン",b:"行列ができる人気ぶり。常連客は『固さが正義』と語る。"}],
- playlist:[{title:"えいえいおー！",genre:"Lo-Fi Pop",bpm:96,notes:[329.6,392,493.9,587.3]},{title:"プリン・ドリーム",genre:"Lo-Fi",bpm:80,notes:[293.7,369.9,440,554.4]},{title:"本番前夜",genre:"Cyber Pop",bpm:112,notes:[261.6,329.6,440,523.3]}],
+ browserHist:["リボン 後ろで結ぶ 簡単な方法","甘いお菓子 新作 2026","英語 かっこいい フレーズ 美しい","西園寺詩織 好きな紅茶 ブランド","鏡 大きい おしゃれ おすすめ"],
+ bookmarks:[{t:"ACADEMY ARCHIVE ― 詩織と棘薔薇",u:"2525582.github.io/academy-archive"},{t:"CHARACTER ARCHIVE — AFTERIMAGE",u:"2525582.github.io/afterimage"},{t:"スイーツ新作まとめ",u:"sweets.example/new"}],
+ news:[{t:"学園の庭園、薔薇の前で足を止める生徒が続出",b:"理由は花だけではないという噂も。本人は『ボクに見惚れるのは仕方ない』と語ったとか、語らないとか。"},{t:"生徒会の改革案、華園棘薔薇が異例の賛成表明",b:"『努力する人は美しい』が理由だという。西園寺詩織とのライバル関係に、また一つ新しい一面が加わった。"}],
+ playlist:[{title:"Oh Beautiful Overture",genre:"Cyber Dramatic",bpm:100,notes:[329.6,415.3,493.9,659.3]},{title:"Ribbon and Rose",genre:"Lo-Fi",bpm:70,notes:[261.6,311.1,392,466.2]},{title:"Golden Mirror",genre:"Lo-Fi Pop",bpm:88,notes:[349.2,440,523.3,698.5]}],
  posts:[
-  {id:"yura-p1",who:"白瀬 ゆら",handle:"@yura_sing",initial:"ゆ",color:"#ff7eb6",text:"新曲デモ、レオくんに『化ける』って言われた！！化けます！！見ててね！！",likes:231,liked:false,replies:[{who:"葛城 レオ",text:"化けるのは曲だ。お前は寝ろ"}]},
-  {id:"yura-p2",who:"白瀬 ゆら",handle:"@yura_sing",initial:"ゆ",color:"#ff7eb6",text:"裏垢の本音：本番前は毎回緊張で手が震えます。でも歌い出すと全部大丈夫になるから不思議。",likes:312,liked:false,replies:[{who:"黒羽 シン",text:"震える手でマイクを握る姿、悪くなかった"}]}
+  {id:"ibara-p1",who:"華園 棘薔薇",handle:"@ibara_hanazono",initial:"棘",color:"#8e354b",text:"今日のボクも美しい。Oh Beautiful!!!! 異論は認めないよ。",likes:210,liked:false,replies:[{who:"西園寺 詩織",text:"はいはい。…まあ、今日は特に悪くないわ"}]},
+  {id:"ibara-p2",who:"華園 棘薔薇",handle:"@ibara_hanazono",initial:"棘",color:"#8e354b",text:"裏垢の本音：努力する人は美しい。だからボクは、努力を笑う奴が一番嫌いだ。",likes:187,liked:false,replies:[{who:"西園寺 詩織",text:"…ふふ、たまにはいいことを言うのね"}]}
  ],
- shorts:[{face:"ゆ",title:"新曲サビだけ先行公開",cap:"文化祭でフルやるよ！来てね！",comments:"レオ：音響は任せろ / シン：良い曲だ",bg:gradWall("#ff7eb6","#ffd76a")},{face:"ゆ",title:"プリン食べ比べ",cap:"固め派の本気レビュー",comments:"レオ：またプリンか",bg:gradWall("#ffb300","#ff9ec6")}]
-},
-{
- id:"shin",name:"黒羽 シン",sub:"無口な文芸部員 / 17歳",initial:"シ",color:"#9aa3b2",
- personality:"無口で毒舌、でも観察眼が鋭く、人の変化にすぐ気づく。言葉は少ないが重い。",
- trait:"quiet",caseStyle:"leather",osTheme:"mono",iconStyle:"glass",
- wall:gradWall("#1a1a1e","#3a3f4a"),wallName:"雨の図書室",
- bio:"文芸部。短編を書いている。口癖は『…悪くない』。最大級の褒め言葉である。",quote:"…勝手に見ろ。隠すものはない。たぶん。",
- replies:{greet:["…勝手に見ろ。隠すものはない。…多分。","来たか。静かにしてくれると助かる。"],happy:["…悪くない気分だ。珍しい。","ふ。…笑ってない。気のせいだ。"],sad:["無理に喋るな。隣に座る。それでいいだろ。","…俺もそういう日はある。雨の日みたいなものだ。"],love:["……長く生きてきたが、その言葉は効くな。","…ありがとう。言葉で返すのは苦手だが、覚えておく。"],night:["夜は嫌いじゃない。お前もか。","…眠れないなら、俺の原稿の感想でも聞くか。"],def:["…面白い視点だ。メモした。","続けて聞こう。悪くない話だ。","…お前は、観察が鋭いな。"]},
- threads:[
-  {id:"t-leo2",who:"葛城 レオ",initial:"レ",color:"#00e5ff",msgs:[["them","原稿のラスト、直した。読め"],["me","…読んだ。前より良い。沈黙が効いている"],["them","お前の『良い』は信用できる。ありがとな"]]},
-  {id:"t-yura2",who:"白瀬 ゆら",initial:"ゆ",color:"#ff7eb6",msgs:[["them","歌詞ありがとう！シンくんの言葉で曲が締まった！"],["me","…礼はいい。本番、見に行く"],["them","ほんと！？一番前で見てね！"]]},
-  {id:"t-user",who:"あなた（スマホの持ち主の…？）",initial:"あ",color:"#2fbf71",msgs:[["them","人のスマホを覗く趣味か。…責めはしない。俺も人の観察が仕事だ"],["them","秘密メモの鍵は、俺の好きな飲み物だ。分かるか？"]]}
- ],
- notes:[
-  {title:"原稿メモ #12",body:"ラストは説明するな。沈黙に語らせろ。タイトルは『雨のあと』で確定。"},
-  {title:"好きなものリスト",body:"雨の日の図書室 / ブラックコーヒー / 活字 / 静かな人（うるさい人も、たまには悪くない）"},
-  {title:"観察記録",body:"レオ：甘いものに弱い。ゆら：緊張するとリボンを触る。二人とも、文化祭が楽しみなのだと思う。"},
-  {title:"極秘メモ",locked:true,hint:"ヒント：シンが毎日飲む、苦い飲み物。答えは『コーヒー』",pass:"コーヒー",body:"文化祭、文芸部の展示は地味だ。でもゆらのステージは見に行く。レオの音響も気になる。…二人とも眩しい。俺は端で見るのが似合いだと思っていたが、最近は、混ざりたいと思う日もある。書くなと言われても、これは日記だ。"}
- ],
- gallery:[
-  {src:svgArt("#1a1a1e","#5a6472","RAIN","LIBRARY"),title:"雨の図書室",date:"2026-10-05",cap:"一番落ち着く場所。"},
-  {src:svgArt("#2b1a10","#8a5a2b","COFFEE",""),title:"いつもの席のコーヒー",date:"2026-11-20",cap:"苦いのがいい。"},
-  {src:svgArt("#101820","#9aa3b2","MS","DRAFT"),title:"原稿の山",date:"2026-11-27",cap:"捨てた分だけ、良くなる。"},
-  {src:svgArt("#3a3f4a","#e8ecf0","SKY","AFTER RAIN"),title:"雨上がり",date:"2026-12-01",cap:"…悪くない空だった。"}
- ],
- browserHist:["短編 小説 書き方 ラスト","コーヒー ブラック おすすめ 豆","雨の音 集中 BGM","人の観察 日記 書き方","褒め方 ストレート 照れる"],
- bookmarks:[{t:"文芸誌 投稿ページ",u:"mag.example/submit"},{t:"図書館 蔵書検索",u:"library.example/search"},{t:"文化祭 公式ページ",u:"school.example/fes"}],
- news:[{t:"文芸部の冊子『雨のあと』、校内で静かな人気",b:"派手さはないが、読後に残る余韻が評判。作者は取材に『…悪くない』とだけ答えた。"},{t:"図書館、雨の日の来館者が過去最多",b:"『雨の日こそ本』という流れが若い世代に広がっているという。"}],
- playlist:[{title:"Rain Library",genre:"Lo-Fi",bpm:60,notes:[220,261.6,329.6,392]},{title:"Black Coffee",genre:"Lo-Fi",bpm:64,notes:[196,233.1,293.7,349.2]},{title:"Silent Page",genre:"Cyber Ambient",bpm:88,notes:[174.6,220,261.6,329.6]}],
- posts:[
-  {id:"shin-p1",who:"黒羽 シン",handle:"@shin_quiet",initial:"シ",color:"#9aa3b2",text:"新作『雨のあと』、完成。読むかどうかは任せる。…読んでくれたら、悪くない。",likes:67,liked:false,replies:[{who:"白瀬 ゆら",text:"読んだ！最後のページで泣いた！！"}]},
-  {id:"shin-p2",who:"黒羽 シン",handle:"@shin_quiet",initial:"シ",color:"#9aa3b2",text:"裏垢の本音：うるさい二人の間にいると、静けさの意味が変わる。悪くない変化だ。",likes:94,liked:false,replies:[{who:"葛城 レオ",text:"うるさいのはゆらだけだ。…俺もか"}]}
- ],
- shorts:[{face:"シ",title:"朗読『雨のあと』冒頭",cap:"静かに聞いてくれ",comments:"ゆら：声いい…！ / レオ：録音の音質は俺が見た方がいいな",bg:gradWall("#14141a","#3a3f4a")},{face:"シ",title:"雨の日の図書室ツアー",cap:"俺の席はここだ",comments:"ゆら：今度一緒に行く！",bg:gradWall("#1a2027","#46505e")}]
+ shorts:[{face:"棘",title:"朝の身支度ルーティン",cap:"美しさは準備から。リボンは…まあ、誰かに頼む日もある",comments:"詩織：曲がってるわよ（直す）",bg:gradWall("#8e354b","#241019")},{face:"棘",title:"薔薇園さんぽ",cap:"ボクと薔薇、どっちが美しい？",comments:"詩織：花よ。…今日のところはね",bg:gradWall("#a83242","#8e354b")}]
 }
 ]};}
 </script>
@@ -435,6 +401,8 @@ try{var raw=localStorage.getItem(SAVE_KEY);DB=raw?JSON.parse(raw):defaultData();
 /* one-time: start bright (first phone = Yura's pastel phone). Saved data itself is kept. */
 if(!DB.brightApplied){DB.brightApplied=true;if(DB.chars.some(function(x){return x.id==="yura";}))DB.currentId="yura";try{localStorage.setItem(SAVE_KEY,JSON.stringify(DB));}catch(e){}}
 if(!DB.mode)DB.mode="cute";
+/* cast change: preset Leo/Yura/Shin removed; Shiori & Ibara added. User-created characters are kept. */
+if(!DB.castV2){DB.castV2=true;var customs=DB.chars.filter(function(x){return ["leo","yura","shin","shiori","ibara"].indexOf(x.id)<0;});DB.chars=defaultData().chars.concat(customs);DB.currentId="shiori";try{localStorage.setItem(SAVE_KEY,JSON.stringify(DB));}catch(e){}}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(DB));}catch(e){toast("保存容量オーバー…画像を減らしてね");}}
 function cur(){for(var i=0;i<DB.chars.length;i++)if(DB.chars[i].id===DB.currentId)return DB.chars[i];return DB.chars[0];}
 function el(id){return document.getElementById(id);}
@@ -465,12 +433,13 @@ var portraitCache={};
 function portraitFor(c){
  var key=c.id+"|"+c.color+"|"+c.initial;if(portraitCache[key])return portraitCache[key];
  var hair=c.color,out="#3a4a63",skin="#ffe2cb",style="arc",bg1="#a8d8ff",bg2="#ff9ec6";
- if(c.id==="leo"){hair="#18293f";out="#14202f";style="spiky";bg1="#0b3550";bg2="#0a1030";}
- else if(c.id==="yura"){hair="#ff9ec6";out="#fff3f8";style="twin";bg1="#ffd9e8";bg2="#a8d8ff";}
- else if(c.id==="shin"){hair="#707a88";out="#2c313a";style="bob";bg1="#4a5462";bg2="#171a20";}
+ if(c.id==="shiori"){hair="#40232e";out="#5a1220";style="hime";bg1="#7a2436";bg2="#2a0d16";}
+ else if(c.id==="ibara"){hair="#f2c14e";out="#1c1c22";style="ribbon";bg1="#8e354b";bg2="#241019";}
  var hairBack="",hairFront="",extra="";
  if(style==="twin"){hairBack='<ellipse cx="118" cy="330" rx="52" ry="185" fill="'+hair+'"/><ellipse cx="482" cy="330" rx="52" ry="185" fill="'+hair+'"/>';extra='<path d="M196 118l-34-26 8 44zM404 118l34-26-8 44z" fill="#ff4d6d"/>';}
  if(style==="bob"){hairBack='<path d="M168 430V250a132 132 0 0 1 264 0v180l-52-14V268H220v148z" fill="'+hair+'"/>';}
+ if(style==="hime"||style==="ribbon"){hairBack='<ellipse cx="300" cy="480" rx="155" ry="335" fill="'+hair+'"/>';}
+ if(style==="ribbon"){extra='<path d="M300 112 L224 62 q-16 46 0 96z M300 112 L376 62 q16 46 0 96z" fill="#14141a"/><circle cx="300" cy="112" r="18" fill="#14141a"/>';}
  hairFront= style==="spiky"
   ? '<path d="M172 268c-6-96 44-158 128-158 84 0 134 62 128 158l-30-58-16 34-24-52-22 36-26-48-24 40-28-44-22 34-28-46-14 40z" fill="'+hair+'"/>'
   : '<path d="M170 262c0-92 56-150 130-150s130 58 130 150c-44-40-84-56-130-56s-86 16-130 56z" fill="'+hair+'"/>';

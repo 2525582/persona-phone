@@ -7,20 +7,20 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--accent:#00e5ff}
-body{background:#07080c radial-gradient(1000px 600px at 50% -10%,#1b2436,transparent);color:#eef2f7;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:14px 8px 30px}
+body{background:linear-gradient(180deg,#fdfaff,#e9f2ff 55%,#ffeef7);color:#26314a;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:14px 8px 30px}
 button{font-family:inherit;cursor:pointer}
 input,textarea,select{font-family:inherit}
 .topbar{position:relative;width:min(430px,100%);display:flex;align-items:center;gap:10px;margin-bottom:10px;z-index:200}
 .topbar h1{font-size:16px;letter-spacing:.14em;font-weight:800;white-space:nowrap}
 .topbar h1 span{color:var(--accent)}
 .topbar p{display:none}
-.menubtn{margin-left:auto;background:#101623;border:1px solid var(--accent);color:#fff;border-radius:11px;padding:9px 14px;font-size:13px;font-weight:800;letter-spacing:.06em;box-shadow:0 0 14px -6px var(--accent)}
-.charswitch{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:7px;background:#0b111df7;border:1px solid #2b3648;border-radius:16px;padding:12px;box-shadow:0 24px 50px -12px #000}
+.menubtn{margin-left:auto;background:#ffffff;border:1px solid var(--accent);color:#26314a;border-radius:11px;padding:9px 14px;font-size:13px;font-weight:800;letter-spacing:.06em;box-shadow:0 6px 16px -8px #7a8aa5}
+.charswitch{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:7px;background:#fffffff8;border:1px solid #dbe4f0;border-radius:16px;padding:12px;box-shadow:0 24px 50px -12px #8a97ad}
 .charswitch.on{display:flex}
-.charswitch .cs-title{font-size:11px;letter-spacing:.22em;color:#8fa2b8;font-weight:800;padding:0 2px 2px}
-.charswitch button{width:100%;text-align:left;border:1px solid #2b3648;background:#101623;color:#dbe6f2;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700}
-.charswitch button.on{border-color:var(--accent);color:#fff;box-shadow:0 0 0 1px var(--accent),0 0 14px -4px var(--accent)}
-.charswitch button small{font-weight:400;font-size:11px;color:#8fa2b8;margin-left:8px}
+.charswitch .cs-title{font-size:11px;letter-spacing:.22em;color:#7d8ea6;font-weight:800;padding:0 2px 2px}
+.charswitch button{width:100%;text-align:left;border:1px solid #dbe4f0;background:#f4f8ff;color:#26314a;border-radius:12px;padding:11px 13px;font-size:14px;font-weight:700}
+.charswitch button.on{border-color:var(--accent);color:#26314a;box-shadow:0 0 0 1px var(--accent),0 0 14px -4px var(--accent)}
+.charswitch button small{font-weight:400;font-size:11px;color:#7d8ea6;margin-left:8px}
 /* ===== phone frame / cases ===== */
 .phone{position:relative;width:min(400px,97vw);aspect-ratio:390/844;height:min(880px,calc(100dvh - 76px));border-radius:52px;padding:11px;transition:.3s;flex:none}
 @media(max-width:520px){body{padding:8px 3px 12px}.phone{width:100%;height:calc(100dvh - 64px);aspect-ratio:auto;border-radius:44px;padding:8px}.foot{display:none}.topbar{margin-bottom:7px}}
@@ -177,17 +177,17 @@ label.fl{display:block;font-size:11.5px;font-weight:700;color:var(--sub);margin:
 .toast.on{opacity:1;transform:translateX(-50%)}
 .foot{text-align:center;font-size:10.5px;color:#5f7186;margin-top:12px;letter-spacing:.12em}
 /* intro */
-.intro{position:fixed;inset:0;z-index:999;background:#05070cd9;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;transition:opacity .45s}
+.intro{position:fixed;inset:0;z-index:999;background:#eef3ffcc;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;transition:opacity .45s}
 .intro.hide{opacity:0;pointer-events:none}
-.intro-card{width:min(430px,100%);max-height:92dvh;overflow-y:auto;background:linear-gradient(165deg,#0d1626,#070b14);border:1px solid #2b3648;border-radius:24px;padding:28px 24px 26px;color:#e8f1f9;box-shadow:0 40px 80px -30px #000}
+.intro-card{width:min(430px,100%);max-height:92dvh;overflow-y:auto;background:linear-gradient(165deg,#ffffff,#fdf2f8);border:1px solid #dbe4f0;border-radius:24px;padding:28px 24px 26px;color:#26314a;box-shadow:0 40px 80px -30px #93a5c0}
 .intro-card .kicker{font-size:11px;letter-spacing:.3em;color:var(--accent);font-weight:800}
 .intro-card h2{font-size:27px;letter-spacing:.1em;margin:8px 0 4px;font-weight:800}
 .intro-card h2 span{color:var(--accent)}
-.intro-card .lead{font-size:13.5px;line-height:1.8;color:#c3d3e4;margin-bottom:14px}
+.intro-card .lead{font-size:13.5px;line-height:1.8;color:#54677f;margin-bottom:14px}
 .intro-list{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
-.intro-list div{background:#101a2c;border:1px solid #22314a;border-radius:13px;padding:10px 13px;font-size:12.5px;line-height:1.65}
+.intro-list div{background:#f4f8ff;border:1px solid #dbe9f7;border-radius:13px;padding:10px 13px;font-size:12.5px;line-height:1.65}
 .intro-list b{display:block;font-size:13px;margin-bottom:2px}
-.intro-note{font-size:11.5px;line-height:1.7;color:#8fa2b8;margin-bottom:20px}
+.intro-note{font-size:11.5px;line-height:1.7;color:#7d8ea6;margin-bottom:20px}
 .startbtn{width:100%;background:var(--accent);color:#04121a;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;letter-spacing:.24em;opacity:0;transform:translateY(12px);animation:startIn .6s ease 1s forwards;box-shadow:0 12px 30px -10px var(--accent)}
 @keyframes startIn{to{opacity:1;transform:none}}
 </style>
@@ -273,7 +273,7 @@ function gradWall(c1,c2){return "linear-gradient(160deg,"+c1+","+c2+")";}
 
 /* ============ default data: 3 original characters ============ */
 function defaultData(){
-return {currentId:"leo",chars:[
+return {currentId:"yura",brightApplied:true,chars:[
 {
  id:"leo",name:"葛城 レオ",sub:"天才気取りのハッカー / 17歳",initial:"レ",color:"#00e5ff",
  personality:"皮肉屋で自信家。でも困ってる人は放っておけない。深夜に活動する夜型。",
@@ -383,6 +383,8 @@ return {currentId:"leo",chars:[
 var SAVE_KEY="personaPhoneV1";
 var DB;
 try{var raw=localStorage.getItem(SAVE_KEY);DB=raw?JSON.parse(raw):defaultData();if(!DB.chars||!DB.chars.length)DB=defaultData();}catch(e){DB=defaultData();}
+/* one-time: start bright (first phone = Yura's pastel phone). Saved data itself is kept. */
+if(!DB.brightApplied){DB.brightApplied=true;if(DB.chars.some(function(x){return x.id==="yura";}))DB.currentId="yura";try{localStorage.setItem(SAVE_KEY,JSON.stringify(DB));}catch(e){}}
 function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(DB));}catch(e){toast("保存容量オーバー…画像を減らしてね");}}
 function cur(){for(var i=0;i<DB.chars.length;i++)if(DB.chars[i].id===DB.currentId)return DB.chars[i];return DB.chars[0];}
 function el(id){return document.getElementById(id);}
